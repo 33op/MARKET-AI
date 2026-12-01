@@ -6760,7 +6760,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 1.9
+            "1_sessions": 1.9,
+            "5_sessions": 6.81
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -6769,6 +6770,13 @@
                 "entry_price": 99.900002,
                 "exit_date": "2026-11-25",
                 "exit_price": 101.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 99.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 106.699997,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -6804,7 +6812,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.61
+            "1_sessions": -1.61,
+            "5_sessions": 3.58
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -6813,6 +6822,13 @@
                 "entry_price": 137.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 134.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 137.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 141.899994,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -6837,7 +6853,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.0
+            "1_sessions": 0.0,
+            "5_sessions": 1.4
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -6846,6 +6863,13 @@
                 "entry_price": 17.139999,
                 "exit_date": "2026-11-25",
                 "exit_price": 17.139999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 17.139999,
+                "exit_date": "2026-12-01",
+                "exit_price": 17.379999,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -6859,7 +6883,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.11
+            "1_sessions": -2.11,
+            "5_sessions": 2.11
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -6868,6 +6893,13 @@
                 "entry_price": 42.75,
                 "exit_date": "2026-11-25",
                 "exit_price": 41.849998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 42.75,
+                "exit_date": "2026-12-01",
+                "exit_price": 43.650002,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -6892,7 +6924,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.0
+            "1_sessions": -2.0,
+            "5_sessions": 5.35
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -6901,6 +6934,13 @@
                 "entry_price": 22.450001,
                 "exit_date": "2026-11-25",
                 "exit_price": 22.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 22.450001,
+                "exit_date": "2026-12-01",
+                "exit_price": 23.65,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7002,7 +7042,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.2
+            "1_sessions": -2.2,
+            "5_sessions": -1.83
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7011,6 +7052,13 @@
                 "entry_price": 27.299999,
                 "exit_date": "2026-11-25",
                 "exit_price": 26.700001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 27.299999,
+                "exit_date": "2026-12-01",
+                "exit_price": 26.799999,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7035,7 +7083,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -5.87
+            "1_sessions": -5.87,
+            "5_sessions": 13.91
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7044,6 +7093,13 @@
                 "entry_price": 46.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 43.299999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 46.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 52.400002,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7057,7 +7113,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.0
+            "1_sessions": 0.0,
+            "5_sessions": 6.54
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7066,6 +7123,13 @@
                 "entry_price": 26.75,
                 "exit_date": "2026-11-25",
                 "exit_price": 26.75,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 26.75,
+                "exit_date": "2026-12-01",
+                "exit_price": 28.5,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7079,7 +7143,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 1,
         "forward_returns": {
-            "1_sessions": 1.4
+            "1_sessions": 1.4,
+            "5_sessions": 7.83
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7088,6 +7153,13 @@
                 "entry_price": 6450.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 6540.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 6450.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 6955.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7101,7 +7173,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.09
+            "1_sessions": -1.09,
+            "5_sessions": -3.91
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7110,6 +7183,13 @@
                 "entry_price": 64.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 63.299999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 64.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 61.5,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7123,7 +7203,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.59
+            "1_sessions": -0.59,
+            "5_sessions": 3.52
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7132,6 +7213,13 @@
                 "entry_price": 3.41,
                 "exit_date": "2026-11-25",
                 "exit_price": 3.39,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 3.41,
+                "exit_date": "2026-12-01",
+                "exit_price": 3.53,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7156,7 +7244,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.51
+            "1_sessions": -2.51,
+            "5_sessions": -1.6
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7165,6 +7254,13 @@
                 "entry_price": 175.399994,
                 "exit_date": "2026-11-25",
                 "exit_price": 171.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 175.399994,
+                "exit_date": "2026-12-01",
+                "exit_price": 172.600006,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7189,7 +7285,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.02
+            "1_sessions": -1.02,
+            "5_sessions": -2.04
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7198,6 +7295,13 @@
                 "entry_price": 4.9,
                 "exit_date": "2026-11-25",
                 "exit_price": 4.85,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 4.9,
+                "exit_date": "2026-12-01",
+                "exit_price": 4.8,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7211,7 +7315,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.2
+            "1_sessions": -0.2,
+            "5_sessions": 1.18
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7220,6 +7325,13 @@
                 "entry_price": 10.18,
                 "exit_date": "2026-11-25",
                 "exit_price": 10.16,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 10.18,
+                "exit_date": "2026-12-01",
+                "exit_price": 10.3,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7233,7 +7345,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.34
+            "1_sessions": -1.34,
+            "5_sessions": 3.37
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7242,6 +7355,13 @@
                 "entry_price": 747.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 737.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 747.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 772.200012,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7299,7 +7419,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.6
+            "1_sessions": -1.6,
+            "5_sessions": -1.33
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7308,6 +7429,13 @@
                 "entry_price": 15.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 14.76,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 15.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 14.8,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7332,7 +7460,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.25
+            "1_sessions": -1.25,
+            "5_sessions": 2.61
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7341,6 +7470,13 @@
                 "entry_price": 95.699997,
                 "exit_date": "2026-11-25",
                 "exit_price": 94.5,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 95.699997,
+                "exit_date": "2026-12-01",
+                "exit_price": 98.199997,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7365,7 +7501,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -4.7
+            "1_sessions": -4.7,
+            "5_sessions": 7.99
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7374,6 +7511,13 @@
                 "entry_price": 638.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 608.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 638.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 689.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7398,7 +7542,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.97
+            "1_sessions": 0.97,
+            "5_sessions": 4.46
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7407,6 +7552,13 @@
                 "entry_price": 206.399994,
                 "exit_date": "2026-11-25",
                 "exit_price": 208.399994,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 206.399994,
+                "exit_date": "2026-12-01",
+                "exit_price": 215.600006,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7420,7 +7572,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.23
+            "1_sessions": -0.23,
+            "5_sessions": 3.18
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7429,6 +7582,13 @@
                 "entry_price": 12.88,
                 "exit_date": "2026-11-25",
                 "exit_price": 12.85,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 12.88,
+                "exit_date": "2026-12-01",
+                "exit_price": 13.29,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7442,7 +7602,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.27
+            "1_sessions": -0.27,
+            "5_sessions": 8.69
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7451,6 +7612,13 @@
                 "entry_price": 74.800003,
                 "exit_date": "2026-11-25",
                 "exit_price": 74.599998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 74.800003,
+                "exit_date": "2026-12-01",
+                "exit_price": 81.300003,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7464,7 +7632,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -6.78
+            "1_sessions": -6.78,
+            "5_sessions": -2.3
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7473,6 +7642,13 @@
                 "entry_price": 91.5,
                 "exit_date": "2026-11-25",
                 "exit_price": 85.300003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 91.5,
+                "exit_date": "2026-12-01",
+                "exit_price": 89.400002,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7497,7 +7673,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.84
+            "1_sessions": 0.84,
+            "5_sessions": 1.56
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7506,6 +7683,13 @@
                 "entry_price": 8.36,
                 "exit_date": "2026-11-25",
                 "exit_price": 8.43,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 8.36,
+                "exit_date": "2026-12-01",
+                "exit_price": 8.49,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7519,7 +7703,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.26
+            "1_sessions": -0.26,
+            "5_sessions": -7.02
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7528,6 +7713,13 @@
                 "entry_price": 152.399994,
                 "exit_date": "2026-11-25",
                 "exit_price": 152.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 152.399994,
+                "exit_date": "2026-12-01",
+                "exit_price": 141.699997,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7552,7 +7744,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.88
+            "1_sessions": 0.88,
+            "5_sessions": 1.39
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7561,6 +7754,13 @@
                 "entry_price": 36.560001,
                 "exit_date": "2026-11-25",
                 "exit_price": 36.880001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 36.560001,
+                "exit_date": "2026-12-01",
+                "exit_price": 37.07,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7596,7 +7796,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 3,
         "forward_returns": {
-            "1_sessions": -0.91
+            "1_sessions": -0.91,
+            "5_sessions": 4.01
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7605,6 +7806,13 @@
                 "entry_price": 5.49,
                 "exit_date": "2026-11-25",
                 "exit_price": 5.44,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 5.49,
+                "exit_date": "2026-12-01",
+                "exit_price": 5.71,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7651,7 +7859,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.11
+            "1_sessions": -2.11,
+            "5_sessions": -2.75
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7660,6 +7869,13 @@
                 "entry_price": 786.599976,
                 "exit_date": "2026-11-25",
                 "exit_price": 770.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 786.599976,
+                "exit_date": "2026-12-01",
+                "exit_price": 765.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7673,7 +7889,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.26
+            "1_sessions": 0.26,
+            "5_sessions": 3.56
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7682,6 +7899,13 @@
                 "entry_price": 4.66,
                 "exit_date": "2026-11-25",
                 "exit_price": 4.672,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 4.66,
+                "exit_date": "2026-12-01",
+                "exit_price": 4.826,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7739,7 +7963,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.92
+            "1_sessions": -0.92,
+            "5_sessions": 7.68
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7748,6 +7973,13 @@
                 "entry_price": 13.02,
                 "exit_date": "2026-11-25",
                 "exit_price": 12.9,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 13.02,
+                "exit_date": "2026-12-01",
+                "exit_price": 14.02,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7772,7 +8004,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.47
+            "1_sessions": -1.47,
+            "5_sessions": 1.64
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7781,6 +8014,13 @@
                 "entry_price": 122.199997,
                 "exit_date": "2026-11-25",
                 "exit_price": 120.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 122.199997,
+                "exit_date": "2026-12-01",
+                "exit_price": 124.199997,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7794,7 +8034,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 1.39
+            "1_sessions": 1.39,
+            "5_sessions": -0.99
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7803,6 +8044,13 @@
                 "entry_price": 25.25,
                 "exit_date": "2026-11-25",
                 "exit_price": 25.6,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 25.25,
+                "exit_date": "2026-12-01",
+                "exit_price": 25.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7838,7 +8086,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.15
+            "1_sessions": -1.15,
+            "5_sessions": 3.65
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7847,6 +8096,13 @@
                 "entry_price": 1040.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 1028.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 1040.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 1078.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7904,7 +8160,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.19
+            "1_sessions": -1.19,
+            "5_sessions": 1.73
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7913,6 +8170,13 @@
                 "entry_price": 311.700012,
                 "exit_date": "2026-11-25",
                 "exit_price": 308.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 311.700012,
+                "exit_date": "2026-12-01",
+                "exit_price": 317.100006,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7937,7 +8201,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.11
+            "1_sessions": 0.11,
+            "5_sessions": 5.17
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -7946,6 +8211,13 @@
                 "entry_price": 9.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 9.01,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 9.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 9.465,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -7992,7 +8264,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.77
+            "1_sessions": 0.77,
+            "5_sessions": 4.53
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8001,6 +8274,13 @@
                 "entry_price": 45.25,
                 "exit_date": "2026-11-25",
                 "exit_price": 45.599998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 45.25,
+                "exit_date": "2026-12-01",
+                "exit_price": 47.299999,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8036,7 +8316,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.86
+            "1_sessions": -1.86,
+            "5_sessions": 4.5
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8045,6 +8326,13 @@
                 "entry_price": 22.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 21.59,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 22.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 22.99,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8058,7 +8346,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.45
+            "1_sessions": -0.45,
+            "5_sessions": 17.14
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8067,6 +8356,13 @@
                 "entry_price": 11.2,
                 "exit_date": "2026-11-25",
                 "exit_price": 11.15,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 11.2,
+                "exit_date": "2026-12-01",
+                "exit_price": 13.12,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8091,7 +8387,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.84
+            "1_sessions": 0.84,
+            "5_sessions": 9.16
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8100,6 +8397,13 @@
                 "entry_price": 415.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 418.5,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 415.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 453.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8124,7 +8428,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.83
+            "1_sessions": -0.83,
+            "5_sessions": 3.14
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8133,6 +8438,13 @@
                 "entry_price": 6.05,
                 "exit_date": "2026-11-25",
                 "exit_price": 6.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 6.05,
+                "exit_date": "2026-12-01",
+                "exit_price": 6.24,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8146,7 +8458,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
         "forward_returns": {
-            "1_sessions": 2.97
+            "1_sessions": 2.97,
+            "5_sessions": 4.95
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8155,6 +8468,13 @@
                 "entry_price": 35.349998,
                 "exit_date": "2026-11-25",
                 "exit_price": 36.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 35.349998,
+                "exit_date": "2026-12-01",
+                "exit_price": 37.099998,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8168,7 +8488,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.27
+            "1_sessions": 0.27,
+            "5_sessions": 3.85
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8177,6 +8498,13 @@
                 "entry_price": 728.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 730.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 728.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 756.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8201,7 +8529,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 1.45
+            "1_sessions": 1.45,
+            "5_sessions": 5.09
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8210,6 +8539,13 @@
                 "entry_price": 13.75,
                 "exit_date": "2026-11-25",
                 "exit_price": 13.95,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 13.75,
+                "exit_date": "2026-12-01",
+                "exit_price": 14.45,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8234,7 +8570,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -3.08
+            "1_sessions": -3.08,
+            "5_sessions": 0.0
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8243,6 +8580,13 @@
                 "entry_price": 104.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 100.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 104.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 104.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8256,7 +8600,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.18
+            "1_sessions": -0.18,
+            "5_sessions": 2.65
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8265,6 +8610,13 @@
                 "entry_price": 16.780001,
                 "exit_date": "2026-11-25",
                 "exit_price": 16.75,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 16.780001,
+                "exit_date": "2026-12-01",
+                "exit_price": 17.225,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8278,7 +8630,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.82
+            "1_sessions": -0.82,
+            "5_sessions": -0.33
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8287,6 +8640,13 @@
                 "entry_price": 60.900002,
                 "exit_date": "2026-11-25",
                 "exit_price": 60.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 60.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 60.700001,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8300,7 +8660,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -3.09
+            "1_sessions": -3.09,
+            "5_sessions": 1.34
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8309,6 +8670,13 @@
                 "entry_price": 252.800003,
                 "exit_date": "2026-11-25",
                 "exit_price": 245.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 252.800003,
+                "exit_date": "2026-12-01",
+                "exit_price": 256.200012,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8366,7 +8734,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -3.33
+            "1_sessions": -3.33,
+            "5_sessions": 2.63
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8375,6 +8744,13 @@
                 "entry_price": 111.860001,
                 "exit_date": "2026-11-25",
                 "exit_price": 108.139999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 111.860001,
+                "exit_date": "2026-12-01",
+                "exit_price": 114.800003,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8388,7 +8764,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.83
+            "1_sessions": -0.83,
+            "5_sessions": -1.24
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8397,6 +8774,13 @@
                 "entry_price": 242.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 240.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 242.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 239.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8443,7 +8827,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.45
+            "1_sessions": -1.45,
+            "5_sessions": 10.36
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8452,6 +8837,13 @@
                 "entry_price": 110.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 108.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 110.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 121.400002,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8476,7 +8868,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -4.68
+            "1_sessions": -4.68,
+            "5_sessions": -3.81
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8485,6 +8878,13 @@
                 "entry_price": 28.85,
                 "exit_date": "2026-11-25",
                 "exit_price": 27.5,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 28.85,
+                "exit_date": "2026-12-01",
+                "exit_price": 27.75,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8498,7 +8898,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.62
+            "1_sessions": -2.62,
+            "5_sessions": 3.99
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8507,6 +8908,13 @@
                 "entry_price": 16.040001,
                 "exit_date": "2026-11-25",
                 "exit_price": 15.62,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 16.040001,
+                "exit_date": "2026-12-01",
+                "exit_price": 16.68,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8520,7 +8928,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.09
+            "1_sessions": -1.09,
+            "5_sessions": 4.35
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8529,6 +8938,13 @@
                 "entry_price": 18.4,
                 "exit_date": "2026-11-25",
                 "exit_price": 18.200001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 18.4,
+                "exit_date": "2026-12-01",
+                "exit_price": 19.200001,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8542,7 +8958,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -18.39
+            "1_sessions": -18.39,
+            "5_sessions": -3.68
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8551,6 +8968,13 @@
                 "entry_price": 299.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 244.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 299.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 288.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8564,7 +8988,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.8
+            "1_sessions": -2.8,
+            "5_sessions": 0.0
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8573,6 +8998,13 @@
                 "entry_price": 135.600006,
                 "exit_date": "2026-11-25",
                 "exit_price": 131.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 135.600006,
+                "exit_date": "2026-12-01",
+                "exit_price": 135.600006,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8586,7 +9018,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.38
+            "1_sessions": -0.38,
+            "5_sessions": 4.2
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8595,6 +9028,13 @@
                 "entry_price": 52.400002,
                 "exit_date": "2026-11-25",
                 "exit_price": 52.200001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 52.400002,
+                "exit_date": "2026-12-01",
+                "exit_price": 54.599998,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8619,7 +9059,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.86
+            "1_sessions": -2.86,
+            "5_sessions": -2.15
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8628,6 +9069,13 @@
                 "entry_price": 83.800003,
                 "exit_date": "2026-11-25",
                 "exit_price": 81.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 83.800003,
+                "exit_date": "2026-12-01",
+                "exit_price": 82.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8641,7 +9089,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 4.35
+            "1_sessions": 4.35,
+            "5_sessions": 6.74
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8650,6 +9099,13 @@
                 "entry_price": 2.3,
                 "exit_date": "2026-11-25",
                 "exit_price": 2.4,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 2.3,
+                "exit_date": "2026-12-01",
+                "exit_price": 2.455,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8663,7 +9119,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 3,
         "forward_returns": {
-            "1_sessions": 0.0
+            "1_sessions": 0.0,
+            "5_sessions": 2.43
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8672,6 +9129,13 @@
                 "entry_price": 2.06,
                 "exit_date": "2026-11-25",
                 "exit_price": 2.06,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 2.06,
+                "exit_date": "2026-12-01",
+                "exit_price": 2.11,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8685,7 +9149,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.45
+            "1_sessions": -0.45,
+            "5_sessions": 3.62
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8694,6 +9159,13 @@
                 "entry_price": 221.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 220.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 221.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 229.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8707,7 +9179,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -3.79
+            "1_sessions": -3.79,
+            "5_sessions": -0.87
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8716,6 +9189,13 @@
                 "entry_price": 92.400002,
                 "exit_date": "2026-11-25",
                 "exit_price": 88.900002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 92.400002,
+                "exit_date": "2026-12-01",
+                "exit_price": 91.599998,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8740,7 +9220,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.92
+            "1_sessions": -0.92,
+            "5_sessions": 4.45
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8749,6 +9230,13 @@
                 "entry_price": 305.799988,
                 "exit_date": "2026-11-25",
                 "exit_price": 303.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 305.799988,
+                "exit_date": "2026-12-01",
+                "exit_price": 319.399994,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8762,7 +9250,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.47
+            "1_sessions": -0.47,
+            "5_sessions": -0.94
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8771,6 +9260,13 @@
                 "entry_price": 106.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 105.5,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 106.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 105.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8795,7 +9291,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.43
+            "1_sessions": -0.43,
+            "5_sessions": 13.9
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8804,6 +9301,13 @@
                 "entry_price": 36.98,
                 "exit_date": "2026-11-25",
                 "exit_price": 36.82,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 36.98,
+                "exit_date": "2026-12-01",
+                "exit_price": 42.119999,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8817,7 +9321,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 5.93
+            "1_sessions": 5.93,
+            "5_sessions": 21.47
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8826,6 +9331,13 @@
                 "entry_price": 48.900002,
                 "exit_date": "2026-11-25",
                 "exit_price": 51.799999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 48.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 59.400002,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8839,7 +9351,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 3,
         "forward_returns": {
-            "1_sessions": -0.15
+            "1_sessions": -0.15,
+            "5_sessions": 2.85
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8848,6 +9361,13 @@
                 "entry_price": 13.32,
                 "exit_date": "2026-11-25",
                 "exit_price": 13.3,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 13.32,
+                "exit_date": "2026-12-01",
+                "exit_price": 13.7,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8861,7 +9381,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -2.48
+            "1_sessions": -2.48,
+            "5_sessions": 2.95
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8870,6 +9391,13 @@
                 "entry_price": 84.800003,
                 "exit_date": "2026-11-25",
                 "exit_price": 82.699997,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 84.800003,
+                "exit_date": "2026-12-01",
+                "exit_price": 87.300003,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8894,7 +9422,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.71
+            "1_sessions": 0.71,
+            "5_sessions": 9.86
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8903,6 +9432,13 @@
                 "entry_price": 140.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 141.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 140.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 153.800003,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8927,7 +9463,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -1.02
+            "1_sessions": -1.02,
+            "5_sessions": 1.43
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8936,6 +9473,13 @@
                 "entry_price": 490.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 485.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 490.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 497.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8949,7 +9493,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -0.72
+            "1_sessions": -0.72,
+            "5_sessions": 15.62
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8958,6 +9503,13 @@
                 "entry_price": 34.900002,
                 "exit_date": "2026-11-25",
                 "exit_price": 34.650002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 34.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 40.349998,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -8971,7 +9523,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -3.14
+            "1_sessions": -3.14,
+            "5_sessions": 10.0
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -8980,6 +9533,13 @@
                 "entry_price": 140.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 135.600006,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 140.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 154.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -9004,7 +9564,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 0.57
+            "1_sessions": 0.57,
+            "5_sessions": 1.14
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -9013,6 +9574,13 @@
                 "entry_price": 704.0,
                 "exit_date": "2026-11-25",
                 "exit_price": 708.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 704.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 712.0,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -9037,7 +9605,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": -4.19
+            "1_sessions": -4.19,
+            "5_sessions": -0.76
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -9046,6 +9615,13 @@
                 "entry_price": 52.5,
                 "exit_date": "2026-11-25",
                 "exit_price": 50.299999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 52.5,
+                "exit_date": "2026-12-01",
+                "exit_price": 52.099998,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -9070,7 +9646,8 @@
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
         "forward_returns": {
-            "1_sessions": -0.06
+            "1_sessions": -0.06,
+            "5_sessions": 0.19
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -9079,6 +9656,13 @@
                 "entry_price": 31.82,
                 "exit_date": "2026-11-25",
                 "exit_price": 31.799999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 31.82,
+                "exit_date": "2026-12-01",
+                "exit_price": 31.879999,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -9092,7 +9676,8 @@
         "risk": "WYSOKIE",
         "confirmed_days": 2,
         "forward_returns": {
-            "1_sessions": 0.21
+            "1_sessions": 0.21,
+            "5_sessions": -1.87
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -9101,6 +9686,13 @@
                 "entry_price": 24.1,
                 "exit_date": "2026-11-25",
                 "exit_price": 24.15,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 24.1,
+                "exit_date": "2026-12-01",
+                "exit_price": 23.65,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -9114,7 +9706,8 @@
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
         "forward_returns": {
-            "1_sessions": 11.51
+            "1_sessions": 11.51,
+            "5_sessions": 11.11
         },
         "evaluation_version": 3,
         "evaluation_details": {
@@ -9123,6 +9716,13 @@
                 "entry_price": 7.47,
                 "exit_date": "2026-11-25",
                 "exit_price": 8.33,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-25",
+                "entry_price": 7.47,
+                "exit_date": "2026-12-01",
+                "exit_price": 8.3,
                 "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
             }
         }
@@ -16670,8 +17270,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.2
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 108.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 106.699997,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ABE.WA",
@@ -16714,8 +17325,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 2.3
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 67.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 69.459999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "AMB.WA",
@@ -16725,8 +17347,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.46
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 17.299999,
+                "exit_date": "2026-12-01",
+                "exit_price": 17.379999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "AMC.WA",
@@ -16736,8 +17369,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 4.43
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 41.799999,
+                "exit_date": "2026-12-01",
+                "exit_price": 43.650002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "EAT.WA",
@@ -16747,8 +17391,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.12
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 8.45,
+                "exit_date": "2026-12-01",
+                "exit_price": 8.46,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ANR.WA",
@@ -16769,8 +17424,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -2.41
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 22.799999,
+                "exit_date": "2026-12-01",
+                "exit_price": 22.25,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ARH.WA",
@@ -16791,8 +17457,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.4
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 5.05,
+                "exit_date": "2026-12-01",
+                "exit_price": 5.03,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ARL.WA",
@@ -16802,8 +17479,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.89
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 22.4,
+                "exit_date": "2026-12-01",
+                "exit_price": 22.200001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ASB.WA",
@@ -16824,8 +17512,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.24
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 84.800003,
+                "exit_date": "2026-12-01",
+                "exit_price": 84.599998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ACP.WA",
@@ -16835,8 +17534,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.0
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 231.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 231.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ASE.WA",
@@ -16857,8 +17567,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.37
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 26.700001,
+                "exit_date": "2026-12-01",
+                "exit_price": 26.799999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "1AT.WA",
@@ -16901,8 +17622,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.02
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 6885.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 6955.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "BCX.WA",
@@ -16912,8 +17644,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -4.5
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 64.400002,
+                "exit_date": "2026-12-01",
+                "exit_price": 61.5,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "BIO.WA",
@@ -16923,8 +17666,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.14
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 3.535,
+                "exit_date": "2026-12-01",
+                "exit_price": 3.53,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "BLO.WA",
@@ -16934,8 +17688,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.1
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 19.879999,
+                "exit_date": "2026-12-01",
+                "exit_price": 19.9,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "BNP.WA",
@@ -16945,8 +17710,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.58
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 171.600006,
+                "exit_date": "2026-12-01",
+                "exit_price": 172.600006,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "LWB.WA",
@@ -16956,8 +17732,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.39
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 25.700001,
+                "exit_date": "2026-12-01",
+                "exit_price": 25.6,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "BRS.WA",
@@ -16978,8 +17765,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.39
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 10.34,
+                "exit_date": "2026-12-01",
+                "exit_price": 10.3,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "BDX.WA",
@@ -17055,8 +17853,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 3.33
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 4.148,
+                "exit_date": "2026-12-01",
+                "exit_price": 4.286,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CMP.WA",
@@ -17110,8 +17919,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.65
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 214.199997,
+                "exit_date": "2026-12-01",
+                "exit_price": 215.600006,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CPS.WA",
@@ -17121,8 +17941,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.45
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 13.1,
+                "exit_date": "2026-12-01",
+                "exit_price": 13.29,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "DAD.WA",
@@ -17132,8 +17963,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 6.41
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 76.400002,
+                "exit_date": "2026-12-01",
+                "exit_price": 81.300003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "DAT.WA",
@@ -17143,8 +17985,19 @@
         "signal": "NEGATYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 3.35
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 86.5,
+                "exit_date": "2026-12-01",
+                "exit_price": 89.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "DCR.WA",
@@ -17165,8 +18018,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.31
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 8.38,
+                "exit_date": "2026-12-01",
+                "exit_price": 8.49,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "DIA.WA",
@@ -17176,8 +18040,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.8
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 139.199997,
+                "exit_date": "2026-12-01",
+                "exit_price": 141.699997,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "DIG.WA",
@@ -17220,8 +18095,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.96
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 5.6,
+                "exit_date": "2026-12-01",
+                "exit_price": 5.71,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ELT.WA",
@@ -17231,8 +18117,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.65
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 57.450001,
+                "exit_date": "2026-12-01",
+                "exit_price": 58.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ENA.WA",
@@ -17242,8 +18139,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 5.23
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 21.02,
+                "exit_date": "2026-12-01",
+                "exit_price": 22.120001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ENT.WA",
@@ -17275,8 +18183,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.39
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 4.76,
+                "exit_date": "2026-12-01",
+                "exit_price": 4.826,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "FRO.WA",
@@ -17286,8 +18205,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.06
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 28.4,
+                "exit_date": "2026-12-01",
+                "exit_price": 28.700001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "FTE.WA",
@@ -17297,8 +18227,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.0
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 11.55,
+                "exit_date": "2026-12-01",
+                "exit_price": 11.55,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "GPW.WA",
@@ -17319,8 +18260,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.36
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 2.25,
+                "exit_date": "2026-12-01",
+                "exit_price": 2.242,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ATT.WA",
@@ -17352,8 +18304,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.81
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 123.199997,
+                "exit_date": "2026-12-01",
+                "exit_price": 124.199997,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "HUG.WA",
@@ -17363,8 +18326,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.0
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 25.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 25.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "IMC.WA",
@@ -17374,8 +18348,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.93
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 19.299999,
+                "exit_date": "2026-12-01",
+                "exit_price": 19.48,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ING.WA",
@@ -17385,8 +18370,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.46
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 453.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 459.600006,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CAR.WA",
@@ -17396,8 +18392,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 2.47
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 1052.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 1078.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "JSW.WA",
@@ -17407,8 +18414,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.15
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 27.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 26.959999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "KTY.WA",
@@ -17418,8 +18436,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.54
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 1292.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 1285.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "KGH.WA",
@@ -17429,8 +18458,19 @@
         "signal": "NEGATYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.12
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 258.200012,
+                "exit_date": "2026-12-01",
+                "exit_price": 258.5,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "KGN.WA",
@@ -17451,8 +18491,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.16
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 317.600006,
+                "exit_date": "2026-12-01",
+                "exit_price": 317.100006,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "LPP.WA",
@@ -17462,8 +18513,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.07
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 28320.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 28300.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "LBW.WA",
@@ -17473,8 +18535,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.69
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 9.4,
+                "exit_date": "2026-12-01",
+                "exit_price": 9.465,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MBK.WA",
@@ -17495,8 +18568,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.37
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 27.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 27.1,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MDG.WA",
@@ -17506,8 +18590,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.98
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 20.200001,
+                "exit_date": "2026-12-01",
+                "exit_price": 19.799999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ICE.WA",
@@ -17517,8 +18612,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.21
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 47.400002,
+                "exit_date": "2026-12-01",
+                "exit_price": 47.299999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MNC.WA",
@@ -17528,8 +18634,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.3
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 38.599998,
+                "exit_date": "2026-12-01",
+                "exit_price": 38.099998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MRC.WA",
@@ -17539,8 +18656,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -2.15
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 60.5,
+                "exit_date": "2026-12-01",
+                "exit_price": 59.200001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MIL.WA",
@@ -17550,8 +18678,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.86
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 22.57,
+                "exit_date": "2026-12-01",
+                "exit_price": 22.99,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MRB.WA",
@@ -17572,8 +18711,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.43
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 94.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 94.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MBR.WA",
@@ -17583,8 +18733,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 4.26
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 434.5,
+                "exit_date": "2026-12-01",
+                "exit_price": 453.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "MDV.WA",
@@ -17616,8 +18777,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.2
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 37.549999,
+                "exit_date": "2026-12-01",
+                "exit_price": 37.099998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "NEU.WA",
@@ -17638,8 +18810,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 7.83
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 80.5,
+                "exit_date": "2026-12-01",
+                "exit_price": 86.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "GNS.WA",
@@ -17660,8 +18843,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.11
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 8.09,
+                "exit_date": "2026-12-01",
+                "exit_price": 8.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "OPN.WA",
@@ -17682,8 +18876,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.15
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 17.030001,
+                "exit_date": "2026-12-01",
+                "exit_price": 17.225,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PCR.WA",
@@ -17693,8 +18898,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.34
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 59.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 60.700001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PEO.WA",
@@ -17704,8 +18920,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 2.07
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 251.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 256.200012,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PEP.WA",
@@ -17715,8 +18942,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 4.05
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 51.900002,
+                "exit_date": "2026-12-01",
+                "exit_price": 54.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PCO.WA",
@@ -17737,8 +18975,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 5.03
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 16.389999,
+                "exit_date": "2026-12-01",
+                "exit_price": 17.215,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PKN.WA",
@@ -17759,8 +19008,19 @@
         "signal": "NEGATYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.12
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 114.660004,
+                "exit_date": "2026-12-01",
+                "exit_price": 114.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PLW.WA",
@@ -17770,8 +19030,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.83
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 241.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 239.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "PXM.WA",
@@ -17803,8 +19074,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.34
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 11.88,
+                "exit_date": "2026-12-01",
+                "exit_price": 11.84,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "RBW.WA",
@@ -17814,8 +19096,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 2.88
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 118.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 121.400002,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "REX.WA",
@@ -17858,8 +19151,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.52
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 19.1,
+                "exit_date": "2026-12-01",
+                "exit_price": 19.200001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "SCW.WA",
@@ -17891,8 +19195,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.73
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 55.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 54.599998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "SLV.WA",
@@ -17902,8 +19217,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.95
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 18.459999,
+                "exit_date": "2026-12-01",
+                "exit_price": 18.1,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "SKA.WA",
@@ -17913,8 +19239,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.0
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 82.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 82.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "SVE.WA",
@@ -17924,8 +19261,19 @@
         "signal": "NEGATYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.6
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 2.495,
+                "exit_date": "2026-12-01",
+                "exit_price": 2.455,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "STX.WA",
@@ -17935,8 +19283,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.72
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 2.095,
+                "exit_date": "2026-12-01",
+                "exit_price": 2.11,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "STP.WA",
@@ -17979,8 +19338,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.42
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 324.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 319.399994,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "TAR.WA",
@@ -18001,8 +19371,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 3.55
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 9.118,
+                "exit_date": "2026-12-01",
+                "exit_price": 9.442,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "TXT.WA",
@@ -18012,8 +19393,19 @@
         "signal": "POZYTYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.36
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 42.700001,
+                "exit_date": "2026-12-01",
+                "exit_price": 42.119999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "TOR.WA",
@@ -18034,8 +19426,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.29
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 13.74,
+                "exit_date": "2026-12-01",
+                "exit_price": 13.7,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "TEN.WA",
@@ -18056,8 +19459,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.64
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 13.42,
+                "exit_date": "2026-12-01",
+                "exit_price": 13.64,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "UNT.WA",
@@ -18067,8 +19481,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.18
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 152.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 153.800003,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "VRC.WA",
@@ -18078,8 +19503,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.31
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 131.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 131.399994,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "VGO.WA",
@@ -18089,8 +19525,19 @@
         "signal": "NEUTRALNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.39
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 504.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 497.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "VOT.WA",
@@ -18100,8 +19547,19 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.38
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 39.799999,
+                "exit_date": "2026-12-01",
+                "exit_price": 40.349998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "VOX.WA",
@@ -18122,8 +19580,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.74
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 5.4,
+                "exit_date": "2026-12-01",
+                "exit_price": 5.44,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "WWL.WA",
@@ -18133,8 +19602,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -0.28
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 714.0,
+                "exit_date": "2026-12-01",
+                "exit_price": 712.0,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "WLT.WA",
@@ -18144,8 +19624,19 @@
         "signal": "NEUTRALNY",
         "risk": "NISKIE",
         "confirmed_days": 1,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -3.53
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 4.395,
+                "exit_date": "2026-12-01",
+                "exit_price": 4.24,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "WPL.WA",
@@ -18155,8 +19646,19 @@
         "signal": "NEGATYWNY",
         "risk": "NISKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 0.0
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 52.099998,
+                "exit_date": "2026-12-01",
+                "exit_price": 52.099998,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "XTB.WA",
@@ -18166,8 +19668,19 @@
         "signal": "NEGATYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 3.69
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 112.879997,
+                "exit_date": "2026-12-01",
+                "exit_price": 117.040001,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ZAB.WA",
@@ -18177,8 +19690,19 @@
         "signal": "POZYTYWNY",
         "risk": "NISKIE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.24
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 31.49,
+                "exit_date": "2026-12-01",
+                "exit_price": 31.879999,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ZEP.WA",
@@ -18188,8 +19712,19 @@
         "signal": "POZYTYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.66
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 24.049999,
+                "exit_date": "2026-12-01",
+                "exit_price": 23.65,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "ZRE.WA",
@@ -19684,6 +21219,61 @@
         "signal": "POZYTYWNY",
         "risk": "WYSOKIE",
         "confirmed_days": 2,
+        "forward_returns": {},
+        "evaluation_version": 3
+    },
+    {
+        "ticker": "ATC.WA",
+        "date": "2026-12-01",
+        "price": 5.04,
+        "score": 3.0,
+        "signal": "NEGATYWNY",
+        "risk": "UMIARKOWANE",
+        "confirmed_days": 1,
+        "forward_returns": {},
+        "evaluation_version": 3
+    },
+    {
+        "ticker": "ABS.WA",
+        "date": "2026-12-01",
+        "price": 84.6,
+        "score": 6.0,
+        "signal": "NEUTRALNY",
+        "risk": "NISKIE",
+        "confirmed_days": 1,
+        "forward_returns": {},
+        "evaluation_version": 3
+    },
+    {
+        "ticker": "FTE.WA",
+        "date": "2026-12-01",
+        "price": 11.55,
+        "score": 1.0,
+        "signal": "NEGATYWNY",
+        "risk": "NISKIE",
+        "confirmed_days": 0,
+        "forward_returns": {},
+        "evaluation_version": 3
+    },
+    {
+        "ticker": "UNI.WA",
+        "date": "2026-12-01",
+        "price": 13.64,
+        "score": 4.0,
+        "signal": "NEUTRALNY",
+        "risk": "NISKIE",
+        "confirmed_days": 0,
+        "forward_returns": {},
+        "evaluation_version": 3
+    },
+    {
+        "ticker": "WWL.WA",
+        "date": "2026-12-01",
+        "price": 712.0,
+        "score": 10.0,
+        "signal": "POZYTYWNY",
+        "risk": "NISKIE",
+        "confirmed_days": 3,
         "forward_returns": {},
         "evaluation_version": 3
     }
