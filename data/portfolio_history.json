@@ -170,5 +170,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-03",
+        "capital": 20000.0,
+        "cash": 2725.4000000000015,
+        "positions": [
+            {
+                "ticker": "ARH.WA",
+                "price": 53.4,
+                "shares": 112
+            },
+            {
+                "ticker": "BDX.WA",
+                "price": 768.0,
+                "shares": 7
+            },
+            {
+                "ticker": "CDR.WA",
+                "price": 281.8,
+                "shares": 21
+            }
+        ],
+        "forward_returns": {}
     }
 ]
