@@ -6,7 +6,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "16.5"
+VERSION = "16.6"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -399,6 +399,36 @@ def summarize_period(
         for trade in trades
     )
 
+    # Obrót i koszty rozbite na stronę kupna oraz sprzedaży.
+    # Dzięki temu można odróżnić wysoką liczbę transakcji od
+    # nietypowo dużych kosztów pojedynczej transakcji.
+    total_buy_gross = sum(
+        trade.get("buy_gross", 0.0) for trade in trades
+    )
+    total_sell_gross = sum(
+        trade.get("sell_gross", 0.0) for trade in trades
+    )
+    total_buy_commission = sum(
+        trade["buy_commission"] for trade in trades
+    )
+    total_sell_commission = sum(
+        trade["sell_commission"] for trade in trades
+    )
+    total_buy_slippage = sum(
+        trade["buy_slippage"] for trade in trades
+    )
+    total_sell_slippage = sum(
+        trade["sell_slippage"] for trade in trades
+    )
+    total_transaction_costs = total_commission + total_slippage
+    average_transaction_cost = (
+        total_transaction_costs / len(trades) if trades else 0.0
+    )
+    transaction_cost_pct = (
+        total_transaction_costs / starting_capital * 100
+        if starting_capital else 0.0
+    )
+
     winners = [
         trade for trade in trades
         if trade["net_profit"] > 0
@@ -438,7 +468,16 @@ def summarize_period(
         "net_profit": net_profit,
         "total_commission": total_commission,
         "total_slippage": total_slippage,
-        "total_transaction_costs": total_commission + total_slippage,
+        "total_transaction_costs": total_transaction_costs,
+        "total_buy_gross": total_buy_gross,
+        "total_sell_gross": total_sell_gross,
+        "total_turnover": total_buy_gross + total_sell_gross,
+        "total_buy_commission": total_buy_commission,
+        "total_sell_commission": total_sell_commission,
+        "total_buy_slippage": total_buy_slippage,
+        "total_sell_slippage": total_sell_slippage,
+        "average_transaction_cost": average_transaction_cost,
+        "transaction_cost_pct": transaction_cost_pct,
         "trades_by_ticker": dict(
             Counter(trade["ticker"] for trade in trades)
         )
@@ -560,6 +599,8 @@ def close_position(
         "shares": shares,
         "gross_profit": gross_profit,
         "net_profit": net_profit,
+        "buy_gross": gross_buy,
+        "sell_gross": gross_sell,
         "buy_cost": (
             buy_costs["commission"] + buy_costs["slippage"]
         ),
@@ -1087,6 +1128,36 @@ def run_backtest(instruments):
         print(
             f"Wszystkie koszty: "
             f"{result['total_transaction_costs']:,.2f} PLN"
+        )
+        print(
+            f"Wartość zakupów brutto: "
+            f"{result['total_buy_gross']:,.2f} PLN"
+        )
+        print(
+            f"Wartość sprzedaży brutto: "
+            f"{result['total_sell_gross']:,.2f} PLN"
+        )
+        print(
+            f"Łączny obrót (kupno + sprzedaż): "
+            f"{result['total_turnover']:,.2f} PLN"
+        )
+        print(
+            f"Prowizja kupno / sprzedaż: "
+            f"{result['total_buy_commission']:,.2f} / "
+            f"{result['total_sell_commission']:,.2f} PLN"
+        )
+        print(
+            f"Poślizg kupno / sprzedaż: "
+            f"{result['total_buy_slippage']:,.2f} / "
+            f"{result['total_sell_slippage']:,.2f} PLN"
+        )
+        print(
+            f"Średni koszt zamkniętej transakcji: "
+            f"{result['average_transaction_cost']:,.2f} PLN"
+        )
+        print(
+            f"Koszty jako część kapitału początkowego: "
+            f"{result['transaction_cost_pct']:.2f}%"
         )
         print(
             f"Kontrola księgowa: "
