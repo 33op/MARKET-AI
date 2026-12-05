@@ -1244,7 +1244,7 @@ def start():
     print("URUCHAMIANIE BACKTESTU HISTORYCZNEGO")
     print("=" * 65)
 
-        try:
+            try:
         backtest_results = run_backtest(
             instruments
         )
