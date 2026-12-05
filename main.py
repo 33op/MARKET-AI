@@ -1244,7 +1244,7 @@ def start():
     print("URUCHAMIANIE BACKTESTU HISTORYCZNEGO")
     print("=" * 65)
 
-    try:
+        try:
         backtest_results = run_backtest(
             instruments
         )
@@ -1256,16 +1256,16 @@ def start():
         print("\nPODSUMOWANIE BACKTESTU")
         print(backtest_report)
 
-     except Exception as error:
-     import traceback
+    except Exception as error:
+        import traceback
 
-    print("BŁĄD BACKTESTU:")
-    traceback.print_exc()
+        print("BŁĄD BACKTESTU:")
+        traceback.print_exc()
 
-    backtest_report = (
-        f"Nie udało się wykonać backtestu.\n"
-        f"Błąd: {type(error).__name__}: {error}"
-    )
+        backtest_report = (
+            f"Nie udało się wykonać backtestu.\n"
+            f"Błąd: {type(error).__name__}: {error}"
+        )
     # --------------------------------------------------------
     # RAPORT DISCORD
     # --------------------------------------------------------
