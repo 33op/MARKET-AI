@@ -1256,15 +1256,16 @@ def start():
         print("\nPODSUMOWANIE BACKTESTU")
         print(backtest_report)
 
-    except Exception as error:
-        print(
-            f"Błąd backtestu: {error}"
-        )
+     except Exception as error:
+     import traceback
 
-        backtest_report = (
-            "Nie udało się wykonać backtestu."
-        )
+    print("BŁĄD BACKTESTU:")
+    traceback.print_exc()
 
+    backtest_report = (
+        f"Nie udało się wykonać backtestu.\n"
+        f"Błąd: {type(error).__name__}: {error}"
+    )
     # --------------------------------------------------------
     # RAPORT DISCORD
     # --------------------------------------------------------
