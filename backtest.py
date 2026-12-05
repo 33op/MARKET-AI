@@ -1172,20 +1172,22 @@ def run_backtest(instruments):
             pf_text = "brak stratnych transakcji"
         else:
             pf_text = f"{pf:.2f}"
-
+            
+        
         print(f"Profit factor: {pf_text}")
+
         print("\nWYNIKI WEDŁUG PUNKTACJI SYGNAŁU:")
 
-for score, stats in sorted(
-    result["score_breakdown"].items()
-):
-    print(
-        f"Wynik {score}/10 | "
-        f"Transakcje: {stats['trades']} | "
-        f"Średni wynik: {stats['average_net']:+.2f} PLN | "
-        f"Łączny wynik: {stats['net_profit']:+.2f} PLN | "
-        f"Skuteczność: {stats['win_rate']:.1f}%"
-    )
+        for score, stats in sorted(
+            result["score_breakdown"].items()
+        ):
+            print(
+                f"Wynik {score}/10 | "
+                f"Transakcje: {stats['trades']} | "
+                f"Średni wynik: {stats['average_net']:+.2f} PLN | "
+                f"Łączny wynik: {stats['net_profit']:+.2f} PLN | "
+                f"Skuteczność: {stats['win_rate']:.1f}%"
+            )
 
     print("\n" + "=" * 65)
     print("PORÓWNANIE Z WIG")
@@ -1208,4 +1210,7 @@ for score, stats in sorted(
     print("\nBACKTEST ZAKOŃCZONY.")
     print("=" * 65)
 
+    return report
+
+    
     return report
