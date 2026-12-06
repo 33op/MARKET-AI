@@ -786,8 +786,8 @@ latest_row = available.iloc[-1]
 
             candidates.append({
                 "ticker": ticker,
-                "score": current_signal["score"],
-                "confirmed": current_signal["confirmed"],
+                "score": latest_signal["score"],
+"confirmed": latest_signal["confirmed"],
                 "entry_price": entry_price
             })
 
