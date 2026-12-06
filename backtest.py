@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "16.7"
+VERSION = "16.8"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -677,6 +677,11 @@ def run_portfolio_simulation(
             "min_confirmation musi wynosić 2 lub 3."
         )
 
+    if entry_delay_sessions not in (0, 1):
+        raise ValueError(
+            "entry_delay_sessions musi wynosić 0 lub 1."
+        )
+
     cash = INITIAL_CAPITAL
     positions = {}
     trades = []
@@ -714,14 +719,16 @@ def run_portfolio_simulation(
             if len(available) < MIN_SIGNAL_HISTORY:
                 continue
 
-            signal_index = len(available) - 1 - entry_delay_sessions
+            signal_index = (
+                len(available) - 1 - entry_delay_sessions
+            )
 
-if signal_index < 1:
-    continue
+            if signal_index < 1:
+                continue
 
-current_row = available.iloc[signal_index]
-previous_row = available.iloc[signal_index - 1]
-latest_row = available.iloc[-1]
+            current_row = available.iloc[signal_index]
+            previous_row = available.iloc[signal_index - 1]
+            latest_row = available.iloc[-1]
 
             required_columns = [
                 "Close", "SMA20", "SMA50", "RSI",
@@ -735,17 +742,12 @@ latest_row = available.iloc[-1]
             if previous_row[required_columns].isna().any():
                 continue
 
+            if latest_row[required_columns].isna().any():
+                continue
+
             current_signal = calculate_signal(current_row)
             previous_signal = calculate_signal(previous_row)
             latest_signal = calculate_signal(latest_row)
-
-            # Nowy sygnał oznacza pierwszą sesję, w której
-            # punktacja i wymagane potwierdzenie są jednocześnie spełnione.
-            #
-            # Dla testu 2/3: wejście następuje przy pierwszym 2/3.
-            # Dla testu 3/3: wejście następuje przy pierwszym 3/3.
-            #
-            # Dzięki temu przejście z 2/3 na 3/3 nie jest pomijane.
 
             current_qualifies = (
                 current_signal["score"] >= 7
@@ -762,21 +764,24 @@ latest_row = available.iloc[-1]
                 and not previous_qualifies
             )
 
-           if not is_new_signal:
-    continue
+            if not is_new_signal:
+                continue
 
-# Przy opóźnionym wejściu sygnał musi nadal być pozytywny.
-    if entry_delay_sessions > 0:
-    latest_qualifies = (
-        latest_signal["score"] >= 7
-        and latest_signal["confirmed"] >= min_confirmation
-    )
+            # Przy opóźnionym wejściu sygnał musi nadal
+            # spełniać warunki w dniu poprzedzającym zakup.
+            if entry_delay_sessions > 0:
+                latest_qualifies = (
+                    latest_signal["score"] >= 7
+                    and latest_signal["confirmed"] >= min_confirmation
+                )
 
-    if not latest_qualifies:
-        continue
+                if not latest_qualifies:
+                    continue
 
             # Filtry punktacji A/B/C.
-            score = int(current_signal["score"])
+            # Punktacja pochodzi z ostatniej dostępnej sesji,
+            # czyli z momentu faktycznego wejścia.
+            score = int(latest_signal["score"])
 
             if score_filter == "exclude_9" and score == 9:
                 continue
@@ -786,8 +791,8 @@ latest_row = available.iloc[-1]
 
             candidates.append({
                 "ticker": ticker,
-                "score": latest_signal["score"],
-"confirmed": latest_signal["confirmed"],
+                "score": score,
+                "confirmed": int(latest_signal["confirmed"]),
                 "entry_price": entry_price
             })
 
@@ -1052,7 +1057,8 @@ def empty_backtest_report(instruments_count=0, calendar_sessions=0):
         "holding_sessions": DEFAULT_HOLDING_SESSIONS,
         "holding_comparison": {},
         "score_filter_comparison": {},
-        "confirmation_comparison": {}
+        "confirmation_comparison": {},
+        "entry_timing_comparison": {}
     }
 
 
@@ -1185,6 +1191,24 @@ def run_backtest(instruments):
         )
     }
 
+    # --------------------------------------------------------
+    # EKSPERYMENT MOMENTU WEJŚCIA
+    # --------------------------------------------------------
+
+    entry_timing_comparison = {
+        "A_immediate": selected["out_of_sample"],
+
+        "B_delayed_1_session": run_portfolio_simulation(
+            market,
+            calendar,
+            test_start,
+            test_end,
+            DEFAULT_HOLDING_SESSIONS,
+            min_confirmation=2,
+            entry_delay_sessions=1
+        )
+    }
+
     benchmark = benchmark_return(
         test_start,
         test_end
@@ -1206,7 +1230,8 @@ def run_backtest(instruments):
         "holding_sessions": DEFAULT_HOLDING_SESSIONS,
         "holding_comparison": holding_comparison,
         "score_filter_comparison": score_filter_comparison,
-        "confirmation_comparison": confirmation_comparison
+        "confirmation_comparison": confirmation_comparison,
+        "entry_timing_comparison": entry_timing_comparison
     }
 
     # ========================================================
@@ -1366,6 +1391,27 @@ def run_backtest(instruments):
     print("=" * 65)
 
     for variant, result in confirmation_comparison.items():
+
+        pf = result["profit_factor"]
+        pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
+
+        print(
+            f"{variant}: {result['return']:+.2f}% | "
+            f"kapitał {result['ending_capital']:,.2f} PLN | "
+            f"DD {result['drawdown']:.2f}% | "
+            f"transakcje {result['trades']} | "
+            f"PF {pf_text}"
+        )
+
+    # --------------------------------------------------------
+    # RAPORT MOMENTU WEJŚCIA
+    # --------------------------------------------------------
+
+    print("\n" + "=" * 65)
+    print("EKSPERYMENT MOMENTU WEJŚCIA (OOS)")
+    print("=" * 65)
+
+    for variant, result in entry_timing_comparison.items():
 
         pf = result["profit_factor"]
         pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
