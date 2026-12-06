@@ -714,8 +714,14 @@ def run_portfolio_simulation(
             if len(available) < MIN_SIGNAL_HISTORY:
                 continue
 
-            current_row = available.iloc[-1]
-            previous_row = available.iloc[-2]
+            signal_index = len(available) - 1 - entry_delay_sessions
+
+if signal_index < 1:
+    continue
+
+current_row = available.iloc[signal_index]
+previous_row = available.iloc[signal_index - 1]
+latest_row = available.iloc[-1]
 
             required_columns = [
                 "Close", "SMA20", "SMA50", "RSI",
