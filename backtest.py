@@ -1,4 +1,150 @@
-1a.loc[
+import math
+import warnings
+from collections import Counter
+
+import pandas as pd
+import yfinance as yf
+
+
+VERSION = "16.6"
+
+INITIAL_CAPITAL = 20000.0
+MAX_POSITIONS = 3
+MAX_POSITION_WEIGHT = 0.30
+MIN_CASH_WEIGHT = 0.10
+
+HISTORY_PERIOD = "5y"
+MIN_SESSIONS = 100
+MIN_CALENDAR_SESSIONS = 150
+MIN_SIGNAL_HISTORY = 60
+
+COMMISSION_RATE = 0.003
+SLIPPAGE_RATE = 0.001
+
+HOLDING_PERIODS = [1, 3, 5]
+DEFAULT_HOLDING_SESSIONS = 3
+
+BENCHMARK = "^WIG"
+
+
+# ============================================================
+# FUNKCJE POMOCNICZE
+# ============================================================
+
+def safe_float(value, default=0.0):
+    try:
+        result = float(value)
+        if math.isnan(result) or math.isinf(result):
+            return default
+        return result
+    except (TypeError, ValueError):
+        return default
+
+
+def normalize_index(index):
+    index = pd.to_datetime(index)
+
+    if getattr(index, "tz", None) is not None:
+        index = index.tz_localize(None)
+
+    return index.normalize()
+
+
+def download_history(ticker, period=HISTORY_PERIOD):
+    """Pobiera skorygowane dane OHLCV potrzebne do symulacji."""
+    try:
+        data = yf.download(
+            ticker,
+            period=period,
+            interval="1d",
+            auto_adjust=True,
+            progress=False,
+            threads=False
+        )
+
+        if data is None or data.empty:
+            return None
+
+        if isinstance(data.columns, pd.MultiIndex):
+            data.columns = data.columns.get_level_values(0)
+
+        required = ["Open", "Close", "High", "Low", "Volume"]
+
+        if not all(column in data.columns for column in required):
+            return None
+
+        data = data[required].copy()
+        data.index = normalize_index(data.index)
+        data = data[~data.index.duplicated(keep="last")]
+        data = data.sort_index()
+
+        for column in required:
+            data[column] = pd.to_numeric(
+                data[column],
+                errors="coerce"
+            )
+
+        data = data.dropna(
+        subset=["Open", "Close", "High", "Low", "Volume"]
+)
+
+        data = data[
+       (data["Open"] > 0)
+       & (data["Close"] > 0)
+       & (data["High"] > 0)
+       & (data["Low"] > 0)
+       & (data["Volume"] >= 0)
+]
+
+        data = data[
+            (data["Open"] > 0)
+            & (data["Close"] > 0)
+        ]
+
+        if len(data) < MIN_SESSIONS:
+            return None
+
+        return data
+
+    except Exception as error:
+        print(f"BACKTEST {ticker}: błąd pobierania danych: {error}")
+        return None
+
+
+# ============================================================
+# WSKAŹNIKI
+# ============================================================
+
+def calculate_indicators(data):
+    data = data.copy()
+
+    close = data["Close"]
+    volume = data["Volume"]
+
+    data["SMA20"] = close.rolling(20).mean()
+    data["SMA50"] = close.rolling(50).mean()
+
+    delta = close.diff()
+
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+
+    avg_gain = gain.ewm(
+        alpha=1 / 14,
+        min_periods=14,
+        adjust=False
+    ).mean()
+
+    avg_loss = loss.ewm(
+        alpha=1 / 14,
+        min_periods=14,
+        adjust=False
+    ).mean()
+
+    rs = avg_gain / avg_loss.replace(0, float("nan"))
+    data["RSI"] = 100 - (100 / (1 + rs))
+
+    data.loc[
         (avg_loss == 0) & (avg_gain > 0),
         "RSI"
     ] = 100
@@ -298,6 +444,33 @@ def summarize_period(
         if trades else 0.0
     )
 
+    score_breakdown = {}
+
+    for score in range(11):
+        group = [
+            trade for trade in trades
+            if trade.get("entry_score") == score
+        ]
+
+        if not group:
+            continue
+
+        group_net_profit = sum(
+            trade["net_profit"] for trade in group
+        )
+
+        group_wins = sum(
+            1 for trade in group
+            if trade["net_profit"] > 0
+        )
+
+        score_breakdown[score] = {
+            "trades": len(group),
+            "net_profit": group_net_profit,
+            "average_net": group_net_profit / len(group),
+            "win_rate": group_wins / len(group) * 100
+        }
+
     # Wynik brutto portfela: wynik netto powiększony o wszystkie
     # koszty transakcyjne. Dzięki temu jest porównywalny z return,
     # zamiast pokazywać samą sumę zysków brutto z pojedynczych transakcji.
@@ -317,6 +490,7 @@ def summarize_period(
         "win_rate": win_rate,
         "average_trade": average_trade,
         "profit_factor": calculate_profit_factor(trades),
+        "score_breakdown": score_breakdown,
         "equity_curve": equity_curve,
         "gross_profit": gross_profit,
         "net_profit": net_profit,
@@ -451,6 +625,8 @@ def close_position(
         "entry_price": position["entry_price"],
         "exit_price": exit_price,
         "shares": shares,
+        "entry_score": int(position.get("score", 0)),
+        "entry_confirmed": int(position.get("confirmed", 0)),
         "gross_profit": gross_profit,
         "net_profit": net_profit,
         "buy_gross": gross_buy,
