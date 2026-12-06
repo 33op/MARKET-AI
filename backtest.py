@@ -766,7 +766,7 @@ latest_row = available.iloc[-1]
     continue
 
 # Przy opóźnionym wejściu sygnał musi nadal być pozytywny.
-if entry_delay_sessions > 0:
+    if entry_delay_sessions > 0:
     latest_qualifies = (
         latest_signal["score"] >= 7
         and latest_signal["confirmed"] >= min_confirmation
