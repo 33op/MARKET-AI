@@ -6,7 +6,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "16.6"
+VERSION = "16.7"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -655,7 +655,8 @@ def run_portfolio_simulation(
     calendar,
     start_date,
     end_date,
-    holding_sessions
+    holding_sessions,
+    score_filter=None
 ):
     if holding_sessions < 1:
         raise ValueError("holding_sessions musi wynosić co najmniej 1.")
@@ -729,6 +730,14 @@ def run_portfolio_simulation(
             )
 
             if not is_new_signal:
+                continue
+
+            # Filtr punktacji stosowany przed rankingiem i zakupem.
+            # None oznacza strategię bazową bez dodatkowego filtra.
+            score = int(current_signal["score"])
+            if score_filter == "exclude_9" and score == 9:
+                continue
+            if score_filter == "only_7_8" and score not in (7, 8):
                 continue
 
             candidates.append({
@@ -1096,6 +1105,20 @@ def run_backtest(instruments):
         DEFAULT_HOLDING_SESSIONS
     ]
 
+    # Kontrolowany eksperyment OOS: te same dane, kapitał, koszty,
+    # limity portfela i okres utrzymania. Zmieniamy wyłącznie filtr score.
+    score_filter_comparison = {
+        "A_baseline": selected["out_of_sample"],
+        "B_exclude_9": run_portfolio_simulation(
+            market, calendar, test_start, test_end,
+            DEFAULT_HOLDING_SESSIONS, score_filter="exclude_9"
+        ),
+        "C_only_7_8": run_portfolio_simulation(
+            market, calendar, test_start, test_end,
+            DEFAULT_HOLDING_SESSIONS, score_filter="only_7_8"
+        )
+    }
+
     benchmark = benchmark_return(
         test_start,
         test_end
@@ -1115,7 +1138,8 @@ def run_backtest(instruments):
         "commission_rate": COMMISSION_RATE,
         "slippage_rate": SLIPPAGE_RATE,
         "holding_sessions": DEFAULT_HOLDING_SESSIONS,
-        "holding_comparison": holding_comparison
+        "holding_comparison": holding_comparison,
+        "score_filter_comparison": score_filter_comparison
     }
 
     # ========================================================
@@ -1218,6 +1242,19 @@ def run_backtest(instruments):
                 f"Łączny wynik: {stats['net_profit']:+.2f} PLN | "
                 f"Skuteczność: {stats['win_rate']:.1f}%"
             )
+
+    print("\n" + "=" * 65)
+    print("EKSPERYMENT FILTRA PUNKTACJI (OOS, 3 SESJE)")
+    print("=" * 65)
+
+    for variant, result in score_filter_comparison.items():
+        print(
+            f"{variant}: {result['return']:+.2f}% | "
+            f"kapitał {result['ending_capital']:,.2f} PLN | "
+            f"DD {result['drawdown']:.2f}% | "
+            f"transakcje {result['trades']} | "
+            f"PF {result['profit_factor']:.2f}"
+        )
 
     print("\n" + "=" * 65)
     print("PORÓWNANIE Z WIG")
