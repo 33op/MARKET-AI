@@ -737,6 +737,7 @@ latest_row = available.iloc[-1]
 
             current_signal = calculate_signal(current_row)
             previous_signal = calculate_signal(previous_row)
+            latest_signal = calculate_signal(latest_row)
 
             # Nowy sygnał oznacza pierwszą sesję, w której
             # punktacja i wymagane potwierdzenie są jednocześnie spełnione.
