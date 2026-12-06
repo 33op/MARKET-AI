@@ -25,7 +25,7 @@ from portfolio import (
 # ============================================================
 
 PROJECT_NAME = "MARKET AI"
-VERSION = "16.6"
+VERSION = "16.7"
 
 VIRTUAL_CAPITAL = 20000.00
 RESERVE_AMOUNT = 2000.00
@@ -201,6 +201,41 @@ def format_backtest_results(results):
             )
     else:
         lines.append("Brak danych score_breakdown.")
+
+    # Kontrolowany test wariantów filtra punktacji na tym samym okresie OOS.
+    score_variants = results.get("score_filter_comparison", {})
+    if score_variants:
+        lines.extend([
+            "",
+            "**TEST FILTRA PUNKTACJI (OOS, 3 SESJE)**"
+        ])
+
+        variant_names = {
+            "A_baseline": "A. Bazowa",
+            "B_exclude_9": "B. Bez wyniku 9/10",
+            "C_only_7_8": "C. Tylko 7/10 i 8/10"
+        }
+
+        for variant_key in (
+            "A_baseline", "B_exclude_9", "C_only_7_8"
+        ):
+            variant = score_variants.get(variant_key)
+            if not isinstance(variant, dict):
+                continue
+
+            pf = variant.get("profit_factor", 0)
+            pf_text = (
+                "∞" if isinstance(pf, (int, float)) and math.isinf(pf)
+                else f"{safe_float(pf):.2f}"
+            )
+
+            lines.append(
+                f"{variant_names[variant_key]}: "
+                f"{safe_float(variant.get('return')):+.2f}% | "
+                f"{money(variant.get('ending_capital', 0))} | "
+                f"DD {safe_float(variant.get('drawdown')):.2f}% | "
+                f"n={variant.get('trades', 0)} | PF {pf_text}"
+            )
 
     if not comparison:
         lines.append("Brak danych porównawczych.")
