@@ -664,7 +664,8 @@ def run_portfolio_simulation(
     end_date,
     holding_sessions,
     score_filter=None,
-    min_confirmation=2
+    min_confirmation=2,
+    entry_delay_sessions=0
 ):
     if holding_sessions < 1:
         raise ValueError(
