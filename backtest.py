@@ -1,3 +1,4 @@
+
 import math
 import warnings
 from collections import Counter
@@ -85,20 +86,15 @@ def download_history(ticker, period=HISTORY_PERIOD):
             )
 
         data = data.dropna(
-        subset=["Open", "Close", "High", "Low", "Volume"]
-)
-
-        data = data[
-       (data["Open"] > 0)
-       & (data["Close"] > 0)
-       & (data["High"] > 0)
-       & (data["Low"] > 0)
-       & (data["Volume"] >= 0)
-]
+            subset=["Open", "Close", "High", "Low", "Volume"]
+        )
 
         data = data[
             (data["Open"] > 0)
             & (data["Close"] > 0)
+            & (data["High"] > 0)
+            & (data["Low"] > 0)
+            & (data["Volume"] >= 0)
         ]
 
         if len(data) < MIN_SESSIONS:
@@ -304,6 +300,7 @@ def calculate_signal(row):
 
 def transaction_cost_breakdown(price, shares):
     gross = max(0.0, safe_float(price) * int(shares))
+
     return {
         "gross": gross,
         "slippage": gross * SLIPPAGE_RATE,
@@ -313,12 +310,22 @@ def transaction_cost_breakdown(price, shares):
 
 def apply_buy_cost(price, shares):
     costs = transaction_cost_breakdown(price, shares)
-    return costs["gross"] + costs["slippage"] + costs["commission"]
+
+    return (
+        costs["gross"]
+        + costs["slippage"]
+        + costs["commission"]
+    )
 
 
 def apply_sell_cost(price, shares):
     costs = transaction_cost_breakdown(price, shares)
-    return costs["gross"] - costs["slippage"] - costs["commission"]
+
+    return (
+        costs["gross"]
+        - costs["slippage"]
+        - costs["commission"]
+    )
 
 
 def calculate_buy_gross(price, shares):
@@ -399,31 +406,36 @@ def summarize_period(
         for trade in trades
     )
 
-    # Obrót i koszty rozbite na stronę kupna oraz sprzedaży.
-    # Dzięki temu można odróżnić wysoką liczbę transakcji od
-    # nietypowo dużych kosztów pojedynczej transakcji.
     total_buy_gross = sum(
         trade.get("buy_gross", 0.0) for trade in trades
     )
+
     total_sell_gross = sum(
         trade.get("sell_gross", 0.0) for trade in trades
     )
+
     total_buy_commission = sum(
         trade["buy_commission"] for trade in trades
     )
+
     total_sell_commission = sum(
         trade["sell_commission"] for trade in trades
     )
+
     total_buy_slippage = sum(
         trade["buy_slippage"] for trade in trades
     )
+
     total_sell_slippage = sum(
         trade["sell_slippage"] for trade in trades
     )
+
     total_transaction_costs = total_commission + total_slippage
+
     average_transaction_cost = (
         total_transaction_costs / len(trades) if trades else 0.0
     )
+
     transaction_cost_pct = (
         total_transaction_costs / starting_capital * 100
         if starting_capital else 0.0
@@ -471,9 +483,6 @@ def summarize_period(
             "win_rate": group_wins / len(group) * 100
         }
 
-    # Wynik brutto portfela: wynik netto powiększony o wszystkie
-    # koszty transakcyjne. Dzięki temu jest porównywalny z return,
-    # zamiast pokazywać samą sumę zysków brutto z pojedynczych transakcji.
     gross_return = (
         (net_profit + total_commission + total_slippage)
         / starting_capital
@@ -559,8 +568,6 @@ def get_position_value(position):
     if price <= 0:
         return 0.0
 
-    # Wycena likwidacyjna: zakładamy sprzedaż po ostatnim
-    # dostępnym zamknięciu, z uwzględnieniem kosztów sprzedaży.
     return apply_sell_cost(
         price,
         position["shares"]
@@ -656,19 +663,23 @@ def run_portfolio_simulation(
     start_date,
     end_date,
     holding_sessions,
-    score_filter=None
+    score_filter=None,
+    min_confirmation=2
 ):
     if holding_sessions < 1:
-        raise ValueError("holding_sessions musi wynosić co najmniej 1.")
+        raise ValueError(
+            "holding_sessions musi wynosić co najmniej 1."
+        )
+
+    if min_confirmation not in (2, 3):
+        raise ValueError(
+            "min_confirmation musi wynosić 2 lub 3."
+        )
 
     cash = INITIAL_CAPITAL
     positions = {}
     trades = []
     equity_curve = [INITIAL_CAPITAL]
-
-    # Ostatnie znane zamknięcia. Aktualizujemy je dopiero
-    # po wykonaniu transakcji danego dnia, aby nie używać
-    # dzisiejszego Close przy decyzji podejmowanej na Open.
     last_prices = {}
 
     simulation_dates = [
@@ -679,7 +690,7 @@ def run_portfolio_simulation(
     for date in simulation_dates:
 
         # ----------------------------------------------------
-        # SYGNAŁY: wyłącznie dane dostępne przed dzisiejszą sesją
+        # SYGNAŁY: dane dostępne przed dzisiejszą sesją
         # ----------------------------------------------------
 
         candidates = []
@@ -689,8 +700,6 @@ def run_portfolio_simulation(
             if ticker in positions:
                 continue
 
-            # Wejście możliwe tylko wtedy, gdy instrument
-            # rzeczywiście ma notowanie w tej sesji.
             if date not in data.index:
                 continue
 
@@ -701,8 +710,6 @@ def run_portfolio_simulation(
 
             available = data.loc[data.index < date]
 
-            # Wskaźniki SMA50/RSI/MACD potrzebują historii. Nie wolno
-            # generować sygnałów z wartości NaN zamienionych na zera.
             if len(available) < MIN_SIGNAL_HISTORY:
                 continue
 
@@ -724,19 +731,38 @@ def run_portfolio_simulation(
             current_signal = calculate_signal(current_row)
             previous_signal = calculate_signal(previous_row)
 
+            # Nowy sygnał oznacza pierwszą sesję, w której
+            # punktacja i wymagane potwierdzenie są jednocześnie spełnione.
+            #
+            # Dla testu 2/3: wejście następuje przy pierwszym 2/3.
+            # Dla testu 3/3: wejście następuje przy pierwszym 3/3.
+            #
+            # Dzięki temu przejście z 2/3 na 3/3 nie jest pomijane.
+
+            current_qualifies = (
+                current_signal["score"] >= 7
+                and current_signal["confirmed"] >= min_confirmation
+            )
+
+            previous_qualifies = (
+                previous_signal["score"] >= 7
+                and previous_signal["confirmed"] >= min_confirmation
+            )
+
             is_new_signal = (
-                current_signal["signal"] == "POZYTYWNY"
-                and previous_signal["signal"] != "POZYTYWNY"
+                current_qualifies
+                and not previous_qualifies
             )
 
             if not is_new_signal:
                 continue
 
-            # Filtr punktacji stosowany przed rankingiem i zakupem.
-            # None oznacza strategię bazową bez dodatkowego filtra.
+            # Filtry punktacji A/B/C.
             score = int(current_signal["score"])
+
             if score_filter == "exclude_9" and score == 9:
                 continue
+
             if score_filter == "only_7_8" and score not in (7, 8):
                 continue
 
@@ -837,9 +863,6 @@ def run_portfolio_simulation(
 
         # ----------------------------------------------------
         # SPRZEDAŻE: wykonanie na Close
-        # Holding 1 oznacza Open -> Close tej samej sesji.
-        # Holding 3 oznacza Open pierwszej sesji -> Close
-        # trzeciej sesji instrumentu.
         # ----------------------------------------------------
 
         for ticker, position in list(positions.items()):
@@ -889,7 +912,7 @@ def run_portfolio_simulation(
         equity_curve.append(equity)
 
     # ========================================================
-    # KOŃCOWA LIKWIDACJA POZYCJI NA KONIEC OKRESU
+    # KOŃCOWA LIKWIDACJA
     # ========================================================
 
     for ticker, position in list(positions.items()):
@@ -898,8 +921,6 @@ def run_portfolio_simulation(
         available = data.loc[data.index <= end_date]
 
         if available.empty:
-            # Nie powinno się zdarzyć przy poprawnym kalendarzu,
-            # ale nie wyceniamy nieistniejącej ceny jako zera.
             continue
 
         exit_date = available.index[-1]
@@ -920,8 +941,6 @@ def run_portfolio_simulation(
         del positions[ticker]
 
     ending_capital = cash
-
-    # Końcowy punkt krzywej uwzględnia koszty likwidacji.
     equity_curve.append(ending_capital)
 
     result = summarize_period(
@@ -931,8 +950,6 @@ def run_portfolio_simulation(
         trades
     )
 
-    # Kontrola księgowa: przy zamkniętych wszystkich pozycjach
-    # zmiana kapitału musi odpowiadać sumie wyników netto.
     reconciliation = (
         ending_capital
         - INITIAL_CAPITAL
@@ -952,7 +969,6 @@ def benchmark_return(start_date, end_date):
     try:
         start = pd.Timestamp(start_date).strftime("%Y-%m-%d")
 
-        # Yahoo Finance traktuje parametr end jako datę wyłączną.
         end = (
             pd.Timestamp(end_date) + pd.Timedelta(days=2)
         ).strftime("%Y-%m-%d")
@@ -1016,7 +1032,9 @@ def empty_backtest_report(instruments_count=0, calendar_sessions=0):
         "commission_rate": COMMISSION_RATE,
         "slippage_rate": SLIPPAGE_RATE,
         "holding_sessions": DEFAULT_HOLDING_SESSIONS,
-        "holding_comparison": {}
+        "holding_comparison": {},
+        "score_filter_comparison": {},
+        "confirmation_comparison": {}
     }
 
 
@@ -1037,18 +1055,17 @@ def run_backtest(instruments):
         print(
             "BACKTEST: za mało sesji do wiarygodnego podziału."
         )
+
         return empty_backtest_report(
             len(market),
             len(calendar)
         )
 
-    # Pierwsze 60 sesji służy jako rozgrzewka wskaźników.
-    # Od sesji 61 do granicy 70% kalendarza trwa trening.
-    # Ostatnie 30% kalendarza stanowi test poza próbą.
     split_index = int(len(calendar) * 0.70)
 
     if split_index <= 60 or split_index >= len(calendar):
         print("BACKTEST: nieprawidłowy podział danych.")
+
         return empty_backtest_report(
             len(market),
             len(calendar)
@@ -1062,10 +1079,12 @@ def run_backtest(instruments):
 
     print(f"\nInstrumenty: {len(market)}")
     print(f"Liczba sesji: {len(calendar)}")
+
     print(
         f"Okres treningowy: {train_start.date()} - "
         f"{train_end.date()}"
     )
+
     print(
         f"Okres testowy OOS: {test_start.date()} - "
         f"{test_end.date()}"
@@ -1105,17 +1124,46 @@ def run_backtest(instruments):
         DEFAULT_HOLDING_SESSIONS
     ]
 
-    # Kontrolowany eksperyment OOS: te same dane, kapitał, koszty,
-    # limity portfela i okres utrzymania. Zmieniamy wyłącznie filtr score.
+    # --------------------------------------------------------
+    # EKSPERYMENT FILTRA PUNKTACJI A/B/C
+    # --------------------------------------------------------
+
     score_filter_comparison = {
         "A_baseline": selected["out_of_sample"],
+
         "B_exclude_9": run_portfolio_simulation(
-            market, calendar, test_start, test_end,
-            DEFAULT_HOLDING_SESSIONS, score_filter="exclude_9"
+            market,
+            calendar,
+            test_start,
+            test_end,
+            DEFAULT_HOLDING_SESSIONS,
+            score_filter="exclude_9"
         ),
+
         "C_only_7_8": run_portfolio_simulation(
-            market, calendar, test_start, test_end,
-            DEFAULT_HOLDING_SESSIONS, score_filter="only_7_8"
+            market,
+            calendar,
+            test_start,
+            test_end,
+            DEFAULT_HOLDING_SESSIONS,
+            score_filter="only_7_8"
+        )
+    }
+
+    # --------------------------------------------------------
+    # EKSPERYMENT POTWIERDZENIA 2/3 VS 3/3
+    # --------------------------------------------------------
+
+    confirmation_comparison = {
+        "A_confirmation_2": selected["out_of_sample"],
+
+        "B_confirmation_3": run_portfolio_simulation(
+            market,
+            calendar,
+            test_start,
+            test_end,
+            DEFAULT_HOLDING_SESSIONS,
+            min_confirmation=3
         )
     }
 
@@ -1139,7 +1187,8 @@ def run_backtest(instruments):
         "slippage_rate": SLIPPAGE_RATE,
         "holding_sessions": DEFAULT_HOLDING_SESSIONS,
         "holding_comparison": holding_comparison,
-        "score_filter_comparison": score_filter_comparison
+        "score_filter_comparison": score_filter_comparison,
+        "confirmation_comparison": confirmation_comparison
     }
 
     # ========================================================
@@ -1155,70 +1204,97 @@ def run_backtest(instruments):
         result = holding_comparison[holding]["out_of_sample"]
 
         print(f"\nTRZYMANIE: {holding} SESJI")
+
         print(
             f"Kapitał końcowy: "
             f"{result['ending_capital']:,.2f} PLN"
         )
-        print(f"Stopa zwrotu netto portfela: {result['return']:+.2f}%")
-        print(f"Stopa zwrotu brutto portfela: {result['gross_return']:+.2f}%")
+
+        print(
+            f"Stopa zwrotu netto portfela: "
+            f"{result['return']:+.2f}%"
+        )
+
+        print(
+            f"Stopa zwrotu brutto portfela: "
+            f"{result['gross_return']:+.2f}%"
+        )
+
         print(
             f"Maksymalne obsunięcie: "
             f"{result['drawdown']:.2f}%"
         )
+
         print(f"Liczba transakcji: {result['trades']}")
         print(f"Skuteczność: {result['win_rate']:.2f}%")
+
         print(
             f"Średni wynik transakcji: "
             f"{result['average_trade']:+.2f} PLN"
         )
+
         print(
             f"Prowizje łącznie: "
             f"{result['total_commission']:,.2f} PLN"
         )
+
         print(
             f"Poślizg łącznie: "
             f"{result['total_slippage']:,.2f} PLN"
         )
+
         print(
             f"Wszystkie koszty: "
             f"{result['total_transaction_costs']:,.2f} PLN"
         )
+
         print(
             f"Wartość zakupów brutto: "
             f"{result['total_buy_gross']:,.2f} PLN"
         )
+
         print(
             f"Wartość sprzedaży brutto: "
             f"{result['total_sell_gross']:,.2f} PLN"
         )
+
         print(
             f"Łączny obrót (kupno + sprzedaż): "
             f"{result['total_turnover']:,.2f} PLN"
         )
+
         print(
             f"Prowizja kupno / sprzedaż: "
             f"{result['total_buy_commission']:,.2f} / "
             f"{result['total_sell_commission']:,.2f} PLN"
         )
+
         print(
             f"Poślizg kupno / sprzedaż: "
             f"{result['total_buy_slippage']:,.2f} / "
             f"{result['total_sell_slippage']:,.2f} PLN"
         )
+
         print(
             f"Średni koszt zamkniętej transakcji: "
             f"{result['average_transaction_cost']:,.2f} PLN"
         )
+
         print(
             f"Koszty jako część kapitału początkowego: "
             f"{result['transaction_cost_pct']:.2f}%"
         )
+
         print(
             f"Kontrola księgowa: "
             f"{result['reconciliation_error']:.8f} PLN"
         )
+
         if abs(result["reconciliation_error"]) > 0.01:
-            print("UWAGA: wynik portfela nie zgadza się z sumą transakcji!")
+            print(
+                "UWAGA: wynik portfela nie zgadza się "
+                "z sumą transakcji!"
+            )
 
         pf = result["profit_factor"]
 
@@ -1226,8 +1302,7 @@ def run_backtest(instruments):
             pf_text = "brak stratnych transakcji"
         else:
             pf_text = f"{pf:.2f}"
-            
-        
+
         print(f"Profit factor: {pf_text}")
 
         print("\nWYNIKI WEDŁUG PUNKTACJI SYGNAŁU:")
@@ -1243,18 +1318,51 @@ def run_backtest(instruments):
                 f"Skuteczność: {stats['win_rate']:.1f}%"
             )
 
+    # --------------------------------------------------------
+    # RAPORT FILTRA PUNKTACJI
+    # --------------------------------------------------------
+
     print("\n" + "=" * 65)
     print("EKSPERYMENT FILTRA PUNKTACJI (OOS, 3 SESJE)")
     print("=" * 65)
 
     for variant, result in score_filter_comparison.items():
+
+        pf = result["profit_factor"]
+        pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
+
         print(
             f"{variant}: {result['return']:+.2f}% | "
             f"kapitał {result['ending_capital']:,.2f} PLN | "
             f"DD {result['drawdown']:.2f}% | "
             f"transakcje {result['trades']} | "
-            f"PF {result['profit_factor']:.2f}"
+            f"PF {pf_text}"
         )
+
+    # --------------------------------------------------------
+    # RAPORT POTWIERDZENIA 2/3 VS 3/3
+    # --------------------------------------------------------
+
+    print("\n" + "=" * 65)
+    print("EKSPERYMENT POTWIERDZENIA SYGNAŁU (OOS)")
+    print("=" * 65)
+
+    for variant, result in confirmation_comparison.items():
+
+        pf = result["profit_factor"]
+        pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
+
+        print(
+            f"{variant}: {result['return']:+.2f}% | "
+            f"kapitał {result['ending_capital']:,.2f} PLN | "
+            f"DD {result['drawdown']:.2f}% | "
+            f"transakcje {result['trades']} | "
+            f"PF {pf_text}"
+        )
+
+    # --------------------------------------------------------
+    # BENCHMARK WIG
+    # --------------------------------------------------------
 
     print("\n" + "=" * 65)
     print("PORÓWNANIE Z WIG")
@@ -1277,7 +1385,4 @@ def run_backtest(instruments):
     print("\nBACKTEST ZAKOŃCZONY.")
     print("=" * 65)
 
-    return report
-
-    
     return report
