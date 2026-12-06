@@ -762,8 +762,18 @@ latest_row = available.iloc[-1]
                 and not previous_qualifies
             )
 
-            if not is_new_signal:
-                continue
+           if not is_new_signal:
+    continue
+
+# Przy opóźnionym wejściu sygnał musi nadal być pozytywny.
+if entry_delay_sessions > 0:
+    latest_qualifies = (
+        latest_signal["score"] >= 7
+        and latest_signal["confirmed"] >= min_confirmation
+    )
+
+    if not latest_qualifies:
+        continue
 
             # Filtry punktacji A/B/C.
             score = int(current_signal["score"])
