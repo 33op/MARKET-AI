@@ -202,8 +202,10 @@ def format_backtest_results(results):
     else:
         lines.append("Brak danych score_breakdown.")
 
+   
     # Kontrolowany test wariantów filtra punktacji na tym samym okresie OOS.
     score_variants = results.get("score_filter_comparison", {})
+
     if score_variants:
         lines.extend([
             "",
@@ -220,6 +222,7 @@ def format_backtest_results(results):
             "A_baseline", "B_exclude_9", "C_only_7_8"
         ):
             variant = score_variants.get(variant_key)
+
             if not isinstance(variant, dict):
                 continue
 
@@ -229,13 +232,41 @@ def format_backtest_results(results):
                 else f"{safe_float(pf):.2f}"
             )
 
-            lines.append(
-                f"{variant_names[variant_key]}: "
-                f"{safe_float(variant.get('return')):+.2f}% | "
-                f"{money(variant.get('ending_capital', 0))} | "
-                f"DD {safe_float(variant.get('drawdown')):.2f}% | "
-                f"n={variant.get('trades', 0)} | PF {pf_text}"
-            )
+            lines.extend([
+                "",
+                f"**{variant_names[variant_key]}**",
+                (
+                    f"Wynik: {safe_float(variant.get('return')):+.2f}% | "
+                    f"Kapitał: {money(variant.get('ending_capital', 0))}"
+                ),
+                (
+                    f"DD: {safe_float(variant.get('drawdown')):.2f}% | "
+                    f"Transakcje: {variant.get('trades', 0)} | "
+                    f"PF: {pf_text}"
+                ),
+                "Rozkład punktacji:"
+            ])
+
+            breakdown = variant.get("score_breakdown", {})
+
+            if isinstance(breakdown, dict) and breakdown:
+                for score, stats in sorted(
+                    breakdown.items(),
+                    key=lambda item: int(item[0])
+                ):
+                    if not isinstance(stats, dict):
+                        continue
+
+                    lines.append(
+                        f"  {score}/10: "
+                        f"n={stats.get('trades', 0)}, "
+                        f"netto={safe_float(stats.get('net_profit')):+.0f} PLN, "
+                        f"śr.={safe_float(stats.get('average_net')):+.1f} PLN, "
+                        f"wygrane={safe_float(stats.get('win_rate')):.0f}%"
+                    )
+            else:
+                lines.append("  Brak danych score_breakdown.")
+
 
     if not comparison:
         lines.append("Brak danych porównawczych.")
