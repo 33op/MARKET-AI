@@ -164,6 +164,43 @@ def format_backtest_results(results):
         )
 
     comparison = results.get("holding_comparison", {})
+    selected_holding = results.get("holding_sessions", 3)
+
+    selected_item = comparison.get(selected_holding)
+    if selected_item is None:
+        selected_item = comparison.get(str(selected_holding))
+
+    selected_test = (
+        selected_item.get("out_of_sample", {})
+        if isinstance(selected_item, dict)
+        else {}
+    )
+
+    score_breakdown = selected_test.get("score_breakdown", {})
+
+    lines.append("")
+    lines.append(
+        f"**SKUTECZNOŚĆ WEDŁUG PUNKTACJI "
+        f"({selected_holding} SESJE, OOS)**"
+    )
+
+    if isinstance(score_breakdown, dict) and score_breakdown:
+        for score, stats in sorted(
+            score_breakdown.items(),
+            key=lambda item: int(item[0])
+        ):
+            if not isinstance(stats, dict):
+                continue
+
+            lines.append(
+                f"{score}/10: "
+                f"n={stats.get('trades', 0)}, "
+                f"netto={safe_float(stats.get('net_profit')):+.0f} PLN, "
+                f"śr.={safe_float(stats.get('average_net')):+.1f} PLN, "
+                f"wygrane={safe_float(stats.get('win_rate')):.0f}%"
+            )
+    else:
+        lines.append("Brak danych score_breakdown.")
 
     if not comparison:
         lines.append("Brak danych porównawczych.")
@@ -237,11 +274,6 @@ def format_backtest_results(results):
             else "WIG: brak danych"
         )
     ])
-
-    selected_holding = results.get(
-        "holding_sessions",
-        3
-    )
 
     lines.extend([
         "",
