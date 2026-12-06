@@ -1243,8 +1243,8 @@ def start():
     print("\n" + "=" * 65)
     print("URUCHAMIANIE BACKTESTU HISTORYCZNEGO")
     print("=" * 65)
-
-                try:
+ 
+    try:
         backtest_results = run_backtest(
             instruments
         )
