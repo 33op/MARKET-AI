@@ -211,5 +211,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-07",
+        "capital": 20000.0,
+        "cash": 2080.540000000001,
+        "positions": [
+            {
+                "ticker": "ALE.WA",
+                "price": 70.69,
+                "shares": 84
+            },
+            {
+                "ticker": "ANR.WA",
+                "price": 23.5,
+                "shares": 255
+            },
+            {
+                "ticker": "ARH.WA",
+                "price": 53.0,
+                "shares": 113
+            }
+        ],
+        "forward_returns": {}
     }
 ]
