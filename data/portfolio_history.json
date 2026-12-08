@@ -234,5 +234,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-08",
+        "capital": 20000.0,
+        "cash": 2334.2000000000007,
+        "positions": [
+            {
+                "ticker": "ANR.WA",
+                "price": 24.5,
+                "shares": 244
+            },
+            {
+                "ticker": "ARH.WA",
+                "price": 53.8,
+                "shares": 111
+            },
+            {
+                "ticker": "CDR.WA",
+                "price": 285.8,
+                "shares": 20
+            }
+        ],
+        "forward_returns": {}
     }
 ]
