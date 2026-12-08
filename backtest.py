@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "16.8"
+VERSION = "16.9"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -1037,6 +1037,51 @@ def benchmark_return(start_date, end_date):
 
 
 # ============================================================
+# EKSPERYMENT WRAŻLIWOŚCI NA KOSZTY
+# ============================================================
+
+def run_cost_sensitivity_comparison(
+    market,
+    calendar,
+    test_start,
+    test_end,
+    holding_sessions=5
+):
+    """Porównuje wpływ prowizji i poślizgu na identycznym okresie OOS."""
+    global COMMISSION_RATE, SLIPPAGE_RATE
+
+    original_commission = COMMISSION_RATE
+    original_slippage = SLIPPAGE_RATE
+
+    scenarios = {
+        "A_current_costs": (original_commission, original_slippage),
+        "B_no_costs": (0.0, 0.0),
+        "C_commission_only": (original_commission, 0.0),
+        "D_slippage_only": (0.0, original_slippage)
+    }
+
+    results = {}
+
+    try:
+        for name, (commission_rate, slippage_rate) in scenarios.items():
+            COMMISSION_RATE = commission_rate
+            SLIPPAGE_RATE = slippage_rate
+
+            results[name] = run_portfolio_simulation(
+                market,
+                calendar,
+                test_start,
+                test_end,
+                holding_sessions
+            )
+    finally:
+        COMMISSION_RATE = original_commission
+        SLIPPAGE_RATE = original_slippage
+
+    return results
+
+
+# ============================================================
 # GŁÓWNY BACKTEST
 # ============================================================
 
@@ -1058,7 +1103,8 @@ def empty_backtest_report(instruments_count=0, calendar_sessions=0):
         "holding_comparison": {},
         "score_filter_comparison": {},
         "confirmation_comparison": {},
-        "entry_timing_comparison": {}
+        "entry_timing_comparison": {},
+        "cost_sensitivity_comparison": {}
     }
 
 
@@ -1209,6 +1255,18 @@ def run_backtest(instruments):
         )
     }
 
+    # --------------------------------------------------------
+    # EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 5 SESJI)
+    # --------------------------------------------------------
+
+    cost_sensitivity_comparison = run_cost_sensitivity_comparison(
+        market,
+        calendar,
+        test_start,
+        test_end,
+        holding_sessions=5
+    )
+
     benchmark = benchmark_return(
         test_start,
         test_end
@@ -1231,7 +1289,8 @@ def run_backtest(instruments):
         "holding_comparison": holding_comparison,
         "score_filter_comparison": score_filter_comparison,
         "confirmation_comparison": confirmation_comparison,
-        "entry_timing_comparison": entry_timing_comparison
+        "entry_timing_comparison": entry_timing_comparison,
+        "cost_sensitivity_comparison": cost_sensitivity_comparison
     }
 
     # ========================================================
@@ -1422,6 +1481,29 @@ def run_backtest(instruments):
             f"DD {result['drawdown']:.2f}% | "
             f"transakcje {result['trades']} | "
             f"PF {pf_text}"
+        )
+
+    # --------------------------------------------------------
+    # RAPORT WRAŻLIWOŚCI NA KOSZTY
+    # --------------------------------------------------------
+
+    print("\n" + "=" * 65)
+    print("EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 5 SESJI)")
+    print("=" * 65)
+
+    for variant, result in cost_sensitivity_comparison.items():
+        pf = result["profit_factor"]
+        pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
+
+        print(
+            f"{variant}: {result['return']:+.2f}% | "
+            f"kapitał {result['ending_capital']:,.2f} PLN | "
+            f"DD {result['drawdown']:.2f}% | "
+            f"transakcje {result['trades']} | "
+            f"PF {pf_text} | "
+            f"prowizje {result['total_commission']:,.2f} PLN | "
+            f"poślizg {result['total_slippage']:,.2f} PLN | "
+            f"koszty {result['total_transaction_costs']:,.2f} PLN"
         )
 
     # --------------------------------------------------------
