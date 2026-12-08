@@ -25,7 +25,7 @@ from portfolio import (
 # ============================================================
 
 PROJECT_NAME = "MARKET AI"
-VERSION = "16.7"
+VERSION = "17.0"
 
 VIRTUAL_CAPITAL = 20000.00
 RESERVE_AMOUNT = 2000.00
@@ -131,6 +131,70 @@ def get_signal_summary(results):
             summary[signal] += 1
 
     return summary
+
+
+def get_daily_movers(results, limit=10):
+    """Zwraca największe dzienne wzrosty i spadki z przeanalizowanych spółek."""
+    valid = []
+
+    for result in results:
+        raw_change = result.get("change")
+
+        try:
+            change = float(raw_change)
+        except (TypeError, ValueError):
+            continue
+
+        if not math.isfinite(change):
+            continue
+
+        item = dict(result)
+        item["change"] = change
+        valid.append(item)
+
+    gainers = sorted(
+        (item for item in valid if item["change"] > 0),
+        key=lambda item: item["change"],
+        reverse=True
+    )[:limit]
+
+    losers = sorted(
+        (item for item in valid if item["change"] < 0),
+        key=lambda item: item["change"]
+    )[:limit]
+
+    return gainers, losers
+
+
+def format_daily_movers(results, limit=10):
+    gainers, losers = get_daily_movers(results, limit=limit)
+    lines = ["**NAJWIĘKSZE WZROSTY DNIA**"]
+
+    if gainers:
+        for item in gainers:
+            lines.append(
+                f"{item['change']:+.2f}% | "
+                f"{item.get('ticker', 'BRAK')} | "
+                f"{safe_float(item.get('score')):.0f}/10 | "
+                f"{str(item.get('signal', 'BRAK'))[:12]}"
+            )
+    else:
+        lines.append("Brak dodatnich zmian dziennych.")
+
+    lines.extend(["", "**NAJWIĘKSZE SPADKI DNIA**"])
+
+    if losers:
+        for item in losers:
+            lines.append(
+                f"{item['change']:+.2f}% | "
+                f"{item.get('ticker', 'BRAK')} | "
+                f"{safe_float(item.get('score')):.0f}/10 | "
+                f"{str(item.get('signal', 'BRAK'))[:12]}"
+            )
+    else:
+        lines.append("Brak ujemnych zmian dziennych.")
+
+    return "\n".join(lines)
 
 
 # ============================================================
@@ -814,6 +878,43 @@ def format_selection_details(details, rejection_reasons):
 # RAPORT DISCORD
 # ============================================================
 
+def split_text_chunks(text, max_chars=3800, max_chunks=9):
+    """Dzieli długi raport na fragmenty bez ucinania całych linii."""
+    if not text:
+        return []
+
+    chunks = []
+    current = ""
+
+    for line in str(text).splitlines():
+        remaining = line
+
+        while len(remaining) > max_chars:
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.append(remaining[:max_chars])
+            remaining = remaining[max_chars:]
+
+        if not current:
+            current = remaining
+        elif len(current) + 1 + len(remaining) <= max_chars:
+            current += "\n" + remaining
+        else:
+            chunks.append(current)
+            current = remaining
+
+    if current:
+        chunks.append(current)
+
+    if len(chunks) > max_chunks:
+        chunks = chunks[:max_chunks]
+        suffix = "\n… [raport skrócony: przekroczono limit Discorda]"
+        chunks[-1] = chunks[-1][:max_chars - len(suffix)] + suffix
+
+    return chunks
+
+
 def send_discord_report(
     results,
     selected,
@@ -847,14 +948,8 @@ def send_discord_report(
         signal = result.get("signal", "BRAK")
         score = safe_float(result.get("score"))
         risk = result.get("risk", "BRAK")
-
-        confirmation = safe_float(
-            result.get("confirmation_days")
-        )
-
-        change = safe_float(
-            result.get("change")
-        )
+        confirmation = safe_float(result.get("confirmation_days"))
+        change = safe_float(result.get("change"))
 
         top10_text.append(
             f"**{index}. {ticker}**\n"
@@ -879,34 +974,27 @@ def send_discord_report(
         rejection_reasons
     )
 
-    backtest_title = "BACKTEST PORTFELOWY"
-    if backtest_report:
-        first_line = backtest_report.splitlines()[0].strip()
-        if first_line.startswith("**") and first_line.endswith("**"):
-            backtest_title = first_line.strip("*")
+    daily_movers_text = format_daily_movers(results, limit=10)
 
     fields = [
         {
             "name": "TOP 10 RYNKU",
-            "value": (
-                "\n\n".join(top10_text)[:1024]
-                if top10_text
-                else "Brak danych."
-            ),
+            "value": "\n\n".join(top10_text) if top10_text else "Brak danych.",
+            "inline": False
+        },
+        {
+            "name": "DAILY MOVERS | TOP 10 WZROSTÓW I SPADKÓW",
+            "value": daily_movers_text,
             "inline": False
         },
         {
             "name": "WYBRANY PORTFEL TOP 3",
-            "value": (
-                "\n\n".join(selected_text)[:1024]
-                if selected_text
-                else "Brak wybranych pozycji."
-            ),
+            "value": "\n\n".join(selected_text) if selected_text else "Brak wybranych pozycji.",
             "inline": False
         },
         {
             "name": "DYWERSYFIKACJA I KORELACJE",
-            "value": correlation_text[:1024],
+            "value": correlation_text,
             "inline": False
         },
         {
@@ -930,9 +1018,7 @@ def send_discord_report(
         },
         {
             "name": "HISTORYCZNA SKUTECZNOŚĆ SYGNAŁÓW",
-            "value": format_performance(
-                performance_statistics
-            )[:1024],
+            "value": format_performance(performance_statistics),
             "inline": False
         },
         {
@@ -940,44 +1026,37 @@ def send_discord_report(
             "value": (
                 str(portfolio_status)
                 + "\n\n"
-                + format_portfolio_statistics(
-                    portfolio_statistics
-                )
-            )[:1024],
-            "inline": False
-        },
-        {
-            "name": backtest_title[:256],
-            "value": (
-                backtest_report[:1024]
-                if backtest_report
-                else "Brak danych backtestu."
+                + format_portfolio_statistics(portfolio_statistics)
             ),
             "inline": False
         }
     ]
 
-    # Discord ogranicza pojedynczy embed do 6000 znaków łącznie.
-    # Zostawiamy niewielki zapas na tytuł, opis i stopkę.
-    total_budget = 5600
+    # Główny embed ma własny limit; backtest wysyłamy osobno,
+    # żeby nie ucinać go po pierwszych 1024 znakach.
+    total_budget = 5500
     fixed_text = (
         len(f"{PROJECT_NAME} v{VERSION} | RAPORT")
-        + len(f"Data analizy: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\\n")
+        + len(f"Data analizy: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
         + len(f"Przeanalizowane instrumenty: {len(results)}")
-        + 100
+        + 150
     )
     remaining_budget = max(500, total_budget - fixed_text)
     safe_fields = []
 
     for field in fields[:25]:
         name = str(field.get("name", "Raport"))[:256]
-        value = str(field.get("value", "Brak danych."))[:1024]
+        value = str(field.get("value", "Brak danych."))
+        value = value[:1024]
+
         allowance = remaining_budget - len(name)
         if allowance <= 0:
             break
 
         if len(value) > allowance:
-            value = value[:max(0, allowance - 18)] + "\\n… [ucięto]"
+            marker = "\n… [ucięto]"
+            value = value[:max(0, allowance - len(marker))] + marker
+
         if not value:
             value = "Brak danych."
 
@@ -988,63 +1067,76 @@ def send_discord_report(
         })
         remaining_budget -= len(name) + len(value)
 
-    fields = safe_fields
-
-    payload = {
-        "username": "MARKET AI",
-        "embeds": [
-            {
-                "title": (
-                    f"{PROJECT_NAME} v{VERSION} | RAPORT"
-                ),
-                "description": (
-                    f"Data analizy: "
-                    f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-                    f"Przeanalizowane instrumenty: "
-                    f"{len(results)}"
-                ),
-                "color": 3447003,
-                "fields": fields,
-                "footer": {
-                    "text": (
-                        "MARKET AI | Wirtualna symulacja SIGG | "
-                        "Wyniki historyczne nie gwarantują przyszłych"
-                    )
-                },
-                "timestamp": datetime.now().astimezone().isoformat()
-            }
-        ]
+    now = datetime.now().astimezone()
+    main_embed = {
+        "title": f"{PROJECT_NAME} v{VERSION} | RAPORT",
+        "description": (
+            f"Data analizy: {now.strftime('%Y-%m-%d %H:%M:%S')}\n"
+            f"Przeanalizowane instrumenty: {len(results)}"
+        ),
+        "color": 3447003,
+        "fields": safe_fields,
+        "footer": {
+            "text": (
+                "MARKET AI | Wirtualna symulacja SIGG | "
+                "Wyniki historyczne nie gwarantują przyszłych"
+            )
+        },
+        "timestamp": now.isoformat()
     }
 
-    try:
-        request = urllib.request.Request(
-            DISCORD_WEBHOOK,
-            data=json.dumps(
-                payload,
-                ensure_ascii=False,
-                allow_nan=False
-            ).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "User-Agent": f"MARKET-AI/{VERSION}"
-            },
-            method="POST"
-        )
+    # Każdy backtest wysyłamy jako osobną wiadomość Discord.
+    # Dzięki temu łączny limit 6000 znaków embedów nie ucina raportu głównego.
+    messages = [
+        {"username": "MARKET AI", "embeds": [main_embed]}
+    ]
 
-        with urllib.request.urlopen(
-            request,
-            timeout=20
-        ) as response:
-            print(
-                f"Discord: raport wysłany. "
-                f"HTTP {response.status}"
+    if backtest_report:
+        backtest_chunks = split_text_chunks(
+            backtest_report,
+            max_chars=3800,
+            max_chunks=9
+        )
+        total_chunks = len(backtest_chunks)
+
+        for index, chunk in enumerate(backtest_chunks, start=1):
+            backtest_embed = {
+                "title": (
+                    f"{PROJECT_NAME} | BACKTEST "
+                    f"({index}/{total_chunks})"
+                ),
+                "description": chunk,
+                "color": 5793266
+            }
+            messages.append({
+                "username": "MARKET AI",
+                "embeds": [backtest_embed]
+            })
+
+    try:
+        for message_index, payload in enumerate(messages, start=1):
+            request = urllib.request.Request(
+                DISCORD_WEBHOOK,
+                data=json.dumps(
+                    payload,
+                    ensure_ascii=False,
+                    allow_nan=False
+                ).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "User-Agent": f"MARKET-AI/{VERSION}"
+                },
+                method="POST"
             )
 
-    except urllib.error.HTTPError as error:
-        print(
-            f"Discord HTTP error: {error.code}"
-        )
+            with urllib.request.urlopen(request, timeout=20) as response:
+                print(
+                    f"Discord: wiadomość {message_index}/{len(messages)} "
+                    f"wysłana. HTTP {response.status}"
+                )
 
+    except urllib.error.HTTPError as error:
+        print(f"Discord HTTP error: {error.code}")
         print(
             error.read().decode(
                 "utf-8",
@@ -1053,14 +1145,10 @@ def send_discord_report(
         )
 
     except urllib.error.URLError as error:
-        print(
-            f"Discord connection error: {error.reason}"
-        )
+        print(f"Discord connection error: {error.reason}")
 
     except Exception as error:
-        print(
-            f"Discord error: {error}"
-        )
+        print(f"Discord error: {error}")
 
 
 # ============================================================
@@ -1184,6 +1272,28 @@ def start():
             f"RYZYKO: {result.get('risk')} | "
             f"Potwierdzenie: "
             f"{result.get('confirmation_days', 0)}/3"
+        )
+
+    # --------------------------------------------------------
+    # DAILY MOVERS: NAJWIĘKSZE WZROSTY I SPADKI
+    # --------------------------------------------------------
+
+    gainers, losers = get_daily_movers(results, limit=10)
+
+    print("\nDAILY MOVERS | NAJWIĘKSZE WZROSTY")
+    for item in gainers:
+        print(
+            f"{item['change']:+.2f}% | {item.get('ticker', 'BRAK')} | "
+            f"{safe_float(item.get('score')):.0f}/10 | "
+            f"{item.get('signal', 'BRAK')}"
+        )
+
+    print("\nDAILY MOVERS | NAJWIĘKSZE SPADKI")
+    for item in losers:
+        print(
+            f"{item['change']:+.2f}% | {item.get('ticker', 'BRAK')} | "
+            f"{safe_float(item.get('score')):.0f}/10 | "
+            f"{item.get('signal', 'BRAK')}"
         )
 
     # --------------------------------------------------------
