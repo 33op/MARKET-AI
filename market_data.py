@@ -6,9 +6,9 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "17.1"
+VERSION = "17.2"
 
-HISTORY_PERIOD = "1y"
+HISTORY_PERIOD = "5y"
 INTERVAL = "1d"
 MIN_SESSIONS = 60
 MAX_DATA_AGE_DAYS = 7
@@ -151,11 +151,11 @@ def calculate_signal(row):
     elif 40 <= rsi < 50 or 65 < rsi <= 70:
         score += 1
 
+    # Wykupienie opisujemy jako czynnik ryzyka tutaj.
+    # Punkty odejmujemy tylko raz, w sekcji KAR poniżej.
     if rsi > 80:
-        score -= 2
         risk_factors.append("Wysokie wykupienie RSI")
     elif rsi > 70:
-        score -= 1
         risk_factors.append("Podwyzszone RSI")
 
     if momentum5 > 0:
@@ -172,7 +172,10 @@ def calculate_signal(row):
         score += 1
         strengths.append("Wzrost przy podwyzszonym wolumenie")
 
-    # Dodatkowe kary są naliczane dokładnie tak samo jak w backteście.
+    # Zachowujemy wynik bazowy przed odjęciem kar.
+    raw_score = score
+
+    # Kary naliczane jednokrotnie, zgodnie z backtest.py v16.9.
     score_penalty = 0
 
     if rsi > 80:
@@ -207,7 +210,6 @@ def calculate_signal(row):
         score_penalty += 1
         penalties.append("Wysoka zmiennosc")
 
-    raw_score = score
     score = max(0, min(10, score))
 
     if score >= 7 and confirmed >= 2:
@@ -374,7 +376,7 @@ def analyze_market(ticker):
             "trend": trend,
             "signal": signal,
             "score": int(score),
-            "raw_score": int(score),
+            "raw_score": int(signal_result["raw_score"]),
             "score_penalty": int(score_penalty),
             "risk": risk,
             "MACD": round(macd, 6),
