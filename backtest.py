@@ -665,7 +665,8 @@ def run_portfolio_simulation(
     holding_sessions,
     score_filter=None,
     min_confirmation=2,
-    entry_delay_sessions=0
+    entry_delay_sessions=0,
+    include_trade_details=False
 ):
     if holding_sessions < 1:
         raise ValueError(
@@ -981,6 +982,9 @@ def run_portfolio_simulation(
 
     result["reconciliation_error"] = reconciliation
 
+    if include_trade_details:
+        result["trade_details"] = trades
+
     return result
 
 
@@ -1040,6 +1044,182 @@ def benchmark_return(start_date, end_date):
 # EKSPERYMENT WRAŻLIWOŚCI NA KOSZTY
 # ============================================================
 
+def replay_fixed_trades_with_costs(
+    market,
+    calendar,
+    test_start,
+    test_end,
+    trades,
+    commission_rate,
+    slippage_rate
+):
+    """Przelicza identyczne transakcje przy zadanych kosztach."""
+
+    entries_by_date = {}
+    exits_by_date = {}
+
+    def date_key(value):
+        return pd.Timestamp(value).normalize()
+
+    for trade_index, trade in enumerate(trades):
+        entry_date = date_key(trade["entry_date"])
+        exit_date = date_key(trade["exit_date"])
+
+        if entry_date < date_key(test_start) or entry_date > date_key(test_end):
+            raise ValueError(
+                f"Transakcja {trade['ticker']} ma datę wejścia poza okresem OOS."
+            )
+
+        if exit_date < date_key(test_start) or exit_date > date_key(test_end):
+            raise ValueError(
+                f"Transakcja {trade['ticker']} ma datę wyjścia poza okresem OOS."
+            )
+
+        entries_by_date.setdefault(entry_date, []).append(
+            (trade_index, trade)
+        )
+        exits_by_date.setdefault(exit_date, []).append(
+            (trade_index, trade)
+        )
+
+    cash = INITIAL_CAPITAL
+    open_positions = {}
+    last_prices = {}
+    adjusted_trades = []
+    equity_curve = [INITIAL_CAPITAL]
+
+    simulation_dates = [
+        date_key(date)
+        for date in calendar
+        if date_key(test_start) <= date_key(date) <= date_key(test_end)
+    ]
+
+    def calculate_costs(price, shares):
+        gross = price * shares
+        commission = gross * commission_rate
+        slippage = gross * slippage_rate
+
+        return {
+            "gross": gross,
+            "commission": commission,
+            "slippage": slippage
+        }
+
+    for date in simulation_dates:
+
+        # Zakupy są rozliczane na Open, tak jak w głównej symulacji.
+        for trade_index, trade in entries_by_date.get(date, []):
+            shares = int(trade["shares"])
+            entry_price = safe_float(trade["entry_price"])
+
+            if shares <= 0 or entry_price <= 0:
+                raise ValueError(
+                    f"Nieprawidłowa transakcja wejścia: {trade['ticker']}."
+                )
+
+            buy = calculate_costs(entry_price, shares)
+            cash -= buy["gross"] + buy["commission"] + buy["slippage"]
+
+            open_positions[trade_index] = {
+                "ticker": trade["ticker"],
+                "shares": shares,
+                "trade": trade
+            }
+
+        # Aktualizacja ostatnich dostępnych cen zamknięcia.
+        for ticker, data in market.items():
+            if date in data.index:
+                close_price = safe_float(data.at[date, "Close"])
+                if close_price > 0:
+                    last_prices[ticker] = close_price
+
+        # Sprzedaże są rozliczane na Close.
+        for trade_index, trade in exits_by_date.get(date, []):
+            position = open_positions.pop(trade_index, None)
+
+            if position is None:
+                raise ValueError(
+                    f"Brak otwartej pozycji przy sprzedaży: {trade['ticker']}."
+                )
+
+            shares = position["shares"]
+            exit_price = safe_float(trade["exit_price"])
+            entry_price = safe_float(trade["entry_price"])
+
+            if exit_price <= 0:
+                raise ValueError(
+                    f"Nieprawidłowa cena wyjścia: {trade['ticker']}."
+                )
+
+            buy = calculate_costs(entry_price, shares)
+            sell = calculate_costs(exit_price, shares)
+
+            cash += sell["gross"] - sell["commission"] - sell["slippage"]
+
+            gross_profit = sell["gross"] - buy["gross"]
+            net_profit = (
+                gross_profit
+                - buy["commission"]
+                - buy["slippage"]
+                - sell["commission"]
+                - sell["slippage"]
+            )
+
+            adjusted = dict(trade)
+            adjusted.update({
+                "gross_profit": gross_profit,
+                "net_profit": net_profit,
+                "buy_gross": buy["gross"],
+                "sell_gross": sell["gross"],
+                "buy_cost": buy["commission"] + buy["slippage"],
+                "sell_cost": sell["commission"] + sell["slippage"],
+                "buy_commission": buy["commission"],
+                "sell_commission": sell["commission"],
+                "buy_slippage": buy["slippage"],
+                "sell_slippage": sell["slippage"]
+            })
+            adjusted_trades.append(adjusted)
+
+        # Wycena na koniec sesji z kosztami hipotetycznej likwidacji.
+        equity = cash
+
+        for position in open_positions.values():
+            ticker = position["ticker"]
+            price = last_prices.get(ticker, position["trade"]["entry_price"])
+            value = safe_float(price) * position["shares"]
+            liquidation_cost = value * (commission_rate + slippage_rate)
+            equity += value - liquidation_cost
+
+        equity_curve.append(equity)
+
+    if open_positions:
+        raise ValueError(
+            "Test kosztów zakończył się z nierozliczonymi pozycjami."
+        )
+
+    if len(adjusted_trades) != len(trades):
+        raise ValueError(
+            "Liczba rozliczonych transakcji różni się od bazowej."
+        )
+
+    ending_capital = cash
+
+    result = summarize_period(
+        INITIAL_CAPITAL,
+        ending_capital,
+        equity_curve,
+        adjusted_trades
+    )
+
+    result["reconciliation_error"] = (
+        ending_capital
+        - INITIAL_CAPITAL
+        - result["net_profit"]
+    )
+
+    return result
+
+
 def run_cost_sensitivity_comparison(
     market,
     calendar,
@@ -1047,36 +1227,37 @@ def run_cost_sensitivity_comparison(
     test_end,
     holding_sessions=5
 ):
-    """Porównuje wpływ prowizji i poślizgu na identycznym okresie OOS."""
-    global COMMISSION_RATE, SLIPPAGE_RATE
-
-    original_commission = COMMISSION_RATE
-    original_slippage = SLIPPAGE_RATE
+    """Porównuje koszty na dokładnie tej samej liście transakcji."""
 
     scenarios = {
-        "A_current_costs": (original_commission, original_slippage),
+        "A_current_costs": (COMMISSION_RATE, SLIPPAGE_RATE),
         "B_no_costs": (0.0, 0.0),
-        "C_commission_only": (original_commission, 0.0),
-        "D_slippage_only": (0.0, original_slippage)
+        "C_commission_only": (COMMISSION_RATE, 0.0),
+        "D_slippage_only": (0.0, SLIPPAGE_RATE)
     }
 
+    baseline = run_portfolio_simulation(
+        market,
+        calendar,
+        test_start,
+        test_end,
+        holding_sessions,
+        include_trade_details=True
+    )
+
+    fixed_trades = baseline["trade_details"]
     results = {}
 
-    try:
-        for name, (commission_rate, slippage_rate) in scenarios.items():
-            COMMISSION_RATE = commission_rate
-            SLIPPAGE_RATE = slippage_rate
-
-            results[name] = run_portfolio_simulation(
-                market,
-                calendar,
-                test_start,
-                test_end,
-                holding_sessions
-            )
-    finally:
-        COMMISSION_RATE = original_commission
-        SLIPPAGE_RATE = original_slippage
+    for name, (commission, slippage) in scenarios.items():
+        results[name] = replay_fixed_trades_with_costs(
+            market,
+            calendar,
+            test_start,
+            test_end,
+            fixed_trades,
+            commission,
+            slippage
+        )
 
     return results
 
