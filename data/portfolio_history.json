@@ -280,5 +280,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-10",
+        "capital": 20000.0,
+        "cash": 2056.7000000000007,
+        "positions": [
+            {
+                "ticker": "1AT.WA",
+                "price": 63.3,
+                "shares": 94
+            },
+            {
+                "ticker": "CIG.WA",
+                "price": 2.69,
+                "shares": 2230
+            },
+            {
+                "ticker": "HUG.WA",
+                "price": 25.4,
+                "shares": 236
+            }
+        ],
+        "forward_returns": {}
     }
 ]
