@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "16.9"
+VERSION = "17.0"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -1229,12 +1229,20 @@ def run_cost_sensitivity_comparison(
 ):
     """Porównuje koszty na dokładnie tej samej liście transakcji."""
 
-    scenarios = {
-        "A_current_costs": (COMMISSION_RATE, SLIPPAGE_RATE),
-        "B_no_costs": (0.0, 0.0),
-        "C_commission_only": (COMMISSION_RATE, 0.0),
-        "D_slippage_only": (0.0, SLIPPAGE_RATE)
-    }
+    # Siatka kosztów: każda kombinacja korzysta z dokładnie tych
+    # samych dat, cen i liczby akcji. Stawki dotyczą JEDNEJ strony
+    # transakcji (osobno zakup i sprzedaż).
+    commission_rates = (0.0, 0.0005, 0.001, 0.0015, 0.002, 0.003)
+    slippage_rates = (0.0, 0.0005, 0.001)
+
+    scenarios = {}
+    for commission in commission_rates:
+        for slippage in slippage_rates:
+            name = (
+                f"commission_{commission * 100:.2f}%"
+                f"__slippage_{slippage * 100:.2f}%"
+            )
+            scenarios[name] = (commission, slippage)
 
     baseline = run_portfolio_simulation(
         market,
@@ -1670,12 +1678,15 @@ def run_backtest(instruments):
 
     print("\n" + "=" * 65)
     print("EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 5 SESJI)")
+    print("18 kombinacji; stawki prowizji i poślizgu liczone osobno przy zakupie i sprzedaży.")
     print("=" * 65)
 
     for variant, result in cost_sensitivity_comparison.items():
         pf = result["profit_factor"]
         pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
 
+        # Stawki są zakodowane w nazwie scenariusza i dotyczą
+        # pojedynczej strony: zakup albo sprzedaż.
         print(
             f"{variant}: {result['return']:+.2f}% | "
             f"kapitał {result['ending_capital']:,.2f} PLN | "
