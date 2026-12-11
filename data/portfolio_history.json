@@ -303,5 +303,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-11",
+        "capital": 20000.0,
+        "cash": 2109.2000000000007,
+        "positions": [
+            {
+                "ticker": "CBF.WA",
+                "price": 221.0,
+                "shares": 27
+            },
+            {
+                "ticker": "NEU.WA",
+                "price": 744.0,
+                "shares": 8
+            },
+            {
+                "ticker": "PCO.WA",
+                "price": 53.8,
+                "shares": 111
+            }
+        ],
+        "forward_returns": {}
     }
 ]
