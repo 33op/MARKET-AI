@@ -326,5 +326,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-14",
+        "capital": 20000.0,
+        "cash": 2108.5,
+        "positions": [
+            {
+                "ticker": "OPN.WA",
+                "price": 108.0,
+                "shares": 55
+            },
+            {
+                "ticker": "NEU.WA",
+                "price": 745.0,
+                "shares": 8
+            },
+            {
+                "ticker": "HUG.WA",
+                "price": 26.05,
+                "shares": 230
+            }
+        ],
+        "forward_returns": {}
     }
 ]
