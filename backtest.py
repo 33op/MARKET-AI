@@ -1445,16 +1445,27 @@ def run_backtest(instruments):
     }
 
     # --------------------------------------------------------
-    # EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 5 SESJI)
+    # EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 3 I 5 SESJI)
     # --------------------------------------------------------
+    # Każdy wariant trzymania ma własną bazową listę transakcji.
+    # W obrębie danego wariantu wszystkie 18 scenariuszy kosztów
+    # odtwarza dokładnie te same daty, ceny i liczby akcji.
 
-    cost_sensitivity_comparison = run_cost_sensitivity_comparison(
-        market,
-        calendar,
-        test_start,
-        test_end,
-        holding_sessions=5
-    )
+    cost_sensitivity_comparison = {}
+
+    for holding in (3, 5):
+        holding_cost_results = run_cost_sensitivity_comparison(
+            market,
+            calendar,
+            test_start,
+            test_end,
+            holding_sessions=holding
+        )
+
+        for variant, result in holding_cost_results.items():
+            cost_sensitivity_comparison[
+                f"holding_{holding}_sessions__{variant}"
+            ] = result
 
     benchmark = benchmark_return(
         test_start,
@@ -1677,8 +1688,10 @@ def run_backtest(instruments):
     # --------------------------------------------------------
 
     print("\n" + "=" * 65)
-    print("EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 5 SESJI)")
-    print("18 kombinacji; stawki prowizji i poślizgu liczone osobno przy zakupie i sprzedaży.")
+    print("EKSPERYMENT WPŁYWU KOSZTÓW (OOS, 3 I 5 SESJI)")
+    print("36 wyników: po 18 kombinacji kosztów dla każdego czasu trzymania.")
+    print("W obrębie każdego czasu trzymania transakcje bazowe są identyczne we wszystkich scenariuszach.")
+    print("Stawki prowizji i poślizgu liczone osobno przy zakupie i sprzedaży.")
     print("=" * 65)
 
     for variant, result in cost_sensitivity_comparison.items():
