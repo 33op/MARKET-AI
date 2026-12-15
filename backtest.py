@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "17.1"
+VERSION = "17.2"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -22,7 +22,7 @@ MIN_SIGNAL_HISTORY = 60
 COMMISSION_RATE = 0.003
 SLIPPAGE_RATE = 0.001
 
-HOLDING_PERIODS = [1, 3, 5]
+HOLDING_PERIODS = [3, 5, 7, 10, 15]
 DEFAULT_HOLDING_SESSIONS = 3
 
 BENCHMARK = "^WIG"
@@ -1980,6 +1980,7 @@ def run_backtest(instruments):
 
         print(f"Liczba transakcji: {result['trades']}")
         print(f"Skuteczność: {result['win_rate']:.2f}%")
+        print(f"Profit factor: {result['profit_factor']:.2f}")
 
         print(
             f"Średni wynik transakcji: "
