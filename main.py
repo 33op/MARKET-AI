@@ -25,7 +25,7 @@ from portfolio import (
 # ============================================================
 
 PROJECT_NAME = "MARKET AI"
-VERSION = "17.1"
+VERSION = "17.2"
 
 VIRTUAL_CAPITAL = 20000.00
 RESERVE_AMOUNT = 2000.00
@@ -489,8 +489,13 @@ def format_backtest_results(results):
     lines.append("")
     lines.append("**PORÓWNANIE CZASU TRZYMANIA POZYCJI**")
 
-    for holding in [1, 3, 5]:
-        item = comparison.get(holding)
+    # Pokazujemy wszystkie horyzonty obecne w raporcie backtestu.
+    # Obsługujemy zarówno klucze liczbowe, jak i tekstowe.
+    holding_keys = sorted(comparison.keys(), key=lambda value: int(value))
+
+    for holding_key in holding_keys:
+        holding = int(holding_key)
+        item = comparison.get(holding_key)
 
         if item is None:
             item = comparison.get(str(holding))
@@ -532,6 +537,14 @@ def format_backtest_results(results):
             (
                 f"Średnia transakcja: "
                 f"{safe_float(test.get('average_trade')):+.2f} PLN"
+            ),
+            (
+                f"Koszty: {money(test.get('total_transaction_costs', 0))} | "
+                f"obrót: {money(test.get('total_turnover', 0))}"
+            ),
+            (
+                f"Prowizja: {money(test.get('total_commission', 0))} | "
+                f"poślizg: {money(test.get('total_slippage', 0))}"
             )
         ])
 
