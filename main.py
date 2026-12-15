@@ -25,7 +25,7 @@ from portfolio import (
 # ============================================================
 
 PROJECT_NAME = "MARKET AI"
-VERSION = "17.0"
+VERSION = "17.1"
 
 VIRTUAL_CAPITAL = 20000.00
 RESERVE_AMOUNT = 2000.00
@@ -267,6 +267,16 @@ def format_backtest_results(results):
             (
                 f"Śr. wygrana / śr. strata: {ratio_text} | "
                 f"Mediana transakcji: {money(diagnostics.get('median_trade', 0))}"
+            ),
+            (
+                f"Średnie MAE: {safe_float(diagnostics.get('average_mae_pct')):+.2f}% "
+                f"(mediana {safe_float(diagnostics.get('median_mae_pct')):+.2f}%) | "
+                f"średnie MFE: {safe_float(diagnostics.get('average_mfe_pct')):+.2f}% "
+                f"(mediana {safe_float(diagnostics.get('median_mfe_pct')):+.2f}%)"
+            ),
+            (
+                f"Średni ruch niekorzystny: {money(diagnostics.get('average_mae_pl', 0))} | "
+                f"średni ruch korzystny: {money(diagnostics.get('average_mfe_pl', 0))}"
             )
         ])
 
@@ -278,6 +288,8 @@ def format_backtest_results(results):
                 f"{safe_float(trade.get('net_profit')):+.2f} PLN | "
                 f"{trade.get('entry_score', 0)}/10 | "
                 f"{trade.get('entry_date', '?')} → {trade.get('exit_date', '?')} | "
+                f"MAE {safe_float(trade.get('mae_pct')):+.2f}% / "
+                f"MFE {safe_float(trade.get('mfe_pct')):+.2f}% | "
                 f"koszty {money(trade.get('total_costs', 0))}"
             )
 
@@ -345,12 +357,66 @@ def format_backtest_results(results):
                 f"wygrane={safe_float(stats.get('win_rate')):.0f}% | "
                 f"śr. wygrana={safe_float(stats.get('average_win')):+.1f} PLN | "
                 f"śr. strata={safe_float(stats.get('average_loss')):+.1f} PLN | "
-                f"PF={score_pf_text}"
+                f"PF={score_pf_text} | "
+                f"MAE={safe_float(stats.get('average_mae_pct')):+.2f}% | "
+                f"MFE={safe_float(stats.get('average_mfe_pct')):+.2f}%"
             )
     else:
         lines.append("Brak danych score_breakdown.")
 
    
+    # --------------------------------------------------------
+    # TESTY ZASAD WYJŚCIA NA TYCH SAMYCH WEJŚCIACH
+    # --------------------------------------------------------
+
+    exit_policies = results.get("exit_policy_comparison", {})
+    if isinstance(exit_policies, dict) and exit_policies:
+        lines.extend([
+            "",
+            "**TESTY WYJŚĆ (OOS, TE SAME WEJŚCIA I LICZBY AKCJI)**",
+            "To porównanie transakcyjne, nie pełna symulacja portfela po wcześniejszych wyjściach.",
+            "Gdy dzienna świeca dotyka SL i TP, przyjęto konserwatywnie SL jako pierwszy."
+        ])
+
+        exit_labels = {
+            "A_time_only_3_sessions": "A. Tylko wyjście po 3 sesjach",
+            "B_stop_2_pct": "B. Stop-loss 2%",
+            "C_stop_3_pct": "C. Stop-loss 3%",
+            "D_target_2_pct": "D. Take-profit 2%",
+            "E_target_3_pct": "E. Take-profit 3%",
+            "F_stop_2_target_3": "F. SL 2% / TP 3%",
+            "G_stop_3_target_4": "G. SL 3% / TP 4%"
+        }
+
+        for key in (
+            "A_time_only_3_sessions",
+            "B_stop_2_pct",
+            "C_stop_3_pct",
+            "D_target_2_pct",
+            "E_target_3_pct",
+            "F_stop_2_target_3",
+            "G_stop_3_target_4"
+        ):
+            stats = exit_policies.get(key)
+            if not isinstance(stats, dict):
+                continue
+
+            pf = stats.get("profit_factor", 0)
+            pf_text = (
+                "∞" if isinstance(pf, (int, float)) and math.isinf(pf)
+                else f"{safe_float(pf):.2f}"
+            )
+            lines.append(
+                f"{exit_labels[key]}: {safe_float(stats.get('net_profit')):+,.2f} PLN | "
+                f"{safe_float(stats.get('net_return_on_initial_capital')):+.2f}% kapitału | "
+                f"PF {pf_text} | win {safe_float(stats.get('win_rate')):.1f}% | "
+                f"SL {stats.get('stop_exits', 0)} / "
+                f"TP {stats.get('target_exits', 0)} / "
+                f"czas {stats.get('time_exits', 0)}"
+            )
+    else:
+        lines.extend(["", "**TESTY WYJŚĆ**", "Brak danych exit_policy_comparison."])
+
     # Kontrolowany test wariantów filtra punktacji na tym samym okresie OOS.
     score_variants = results.get("score_filter_comparison", {})
 
