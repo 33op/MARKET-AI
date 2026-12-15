@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "17.0"
+VERSION = "17.1"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -402,7 +402,13 @@ def _trade_brief(trade):
         "gross_profit": safe_float(trade.get("gross_profit")),
         "net_profit": safe_float(trade.get("net_profit")),
         "total_costs": total_cost,
-        "holding_days": holding_days
+        "holding_days": holding_days,
+        "mae_pct": safe_float(trade.get("mae_pct")),
+        "mfe_pct": safe_float(trade.get("mfe_pct")),
+        "mae_pl": safe_float(trade.get("mae_pl")),
+        "mfe_pl": safe_float(trade.get("mfe_pl")),
+        "mae_date": str(trade.get("mae_date", "")),
+        "mfe_date": str(trade.get("mfe_date", ""))
     }
 
 
@@ -454,6 +460,10 @@ def build_trade_diagnostics(trades):
     ponieważ dopiero wtedy zysk lub strata są zrealizowane.
     """
     net_values = [safe_float(trade.get("net_profit")) for trade in trades]
+    mae_values = [safe_float(trade.get("mae_pct")) for trade in trades]
+    mfe_values = [safe_float(trade.get("mfe_pct")) for trade in trades]
+    mae_pl_values = [safe_float(trade.get("mae_pl")) for trade in trades]
+    mfe_pl_values = [safe_float(trade.get("mfe_pl")) for trade in trades]
     winners = [trade for trade in trades if safe_float(trade.get("net_profit")) > 0]
     losers = [trade for trade in trades if safe_float(trade.get("net_profit")) < 0]
     breakeven = [trade for trade in trades if safe_float(trade.get("net_profit")) == 0]
@@ -502,6 +512,12 @@ def build_trade_diagnostics(trades):
             average_win / abs(average_loss) if average_loss < 0 else None
         ),
         "median_trade": float(pd.Series(net_values).median()) if net_values else 0.0,
+        "average_mae_pct": sum(mae_values) / len(mae_values) if mae_values else 0.0,
+        "median_mae_pct": float(pd.Series(mae_values).median()) if mae_values else 0.0,
+        "average_mfe_pct": sum(mfe_values) / len(mfe_values) if mfe_values else 0.0,
+        "median_mfe_pct": float(pd.Series(mfe_values).median()) if mfe_values else 0.0,
+        "average_mae_pl": sum(mae_pl_values) / len(mae_pl_values) if mae_pl_values else 0.0,
+        "average_mfe_pl": sum(mfe_pl_values) / len(mfe_pl_values) if mfe_pl_values else 0.0,
         "best_trade": _trade_brief(sorted_winners[0]) if sorted_winners else None,
         "worst_trade": _trade_brief(sorted_losers[0]) if sorted_losers else None,
         "top_winners": [_trade_brief(trade) for trade in sorted_winners[:5]],
@@ -619,7 +635,13 @@ def summarize_period(
             "average_loss": group_stats["average_loss"],
             "win_loss_ratio": group_stats.get("win_loss_ratio"),
             "median_net": group_stats["median_net"],
-            "profit_factor": group_stats["profit_factor"]
+            "profit_factor": group_stats["profit_factor"],
+            "average_mae_pct": sum(
+                safe_float(trade.get("mae_pct")) for trade in group
+            ) / len(group),
+            "average_mfe_pct": sum(
+                safe_float(trade.get("mfe_pct")) for trade in group
+            ) / len(group)
         }
 
     gross_return = (
@@ -790,7 +812,27 @@ def close_position(
         "buy_commission": buy_costs["commission"],
         "sell_commission": sell_costs["commission"],
         "buy_slippage": buy_costs["slippage"],
-        "sell_slippage": sell_costs["slippage"]
+        "sell_slippage": sell_costs["slippage"],
+        "min_low_price": safe_float(position.get("min_low_price", position["entry_price"])),
+        "max_high_price": safe_float(position.get("max_high_price", position["entry_price"])),
+        "mae_pct": (
+            (safe_float(position.get("min_low_price", position["entry_price"]))
+             / position["entry_price"] - 1) * 100
+        ),
+        "mfe_pct": (
+            (safe_float(position.get("max_high_price", position["entry_price"]))
+             / position["entry_price"] - 1) * 100
+        ),
+        "mae_pl": (
+            safe_float(position.get("min_low_price", position["entry_price"]))
+            - position["entry_price"]
+        ) * shares,
+        "mfe_pl": (
+            safe_float(position.get("max_high_price", position["entry_price"]))
+            - position["entry_price"]
+        ) * shares,
+        "mae_date": str(position.get("mae_date", position["entry_date"])),
+        "mfe_date": str(position.get("mfe_date", position["entry_date"]))
     })
 
     return cash
@@ -1025,7 +1067,11 @@ def run_portfolio_simulation(
                 "last_price": price,
                 "planned_exit_date": planned_exit_date,
                 "score": candidate["score"],
-                "confirmed": candidate["confirmed"]
+                "confirmed": candidate["confirmed"],
+                "min_low_price": price,
+                "max_high_price": price,
+                "mae_date": date,
+                "mfe_date": date
             }
 
         # ----------------------------------------------------
@@ -1034,12 +1080,24 @@ def run_portfolio_simulation(
 
         for ticker, position in list(positions.items()):
 
+            data = market[ticker]
+
+            if date in data.index:
+                day_low = safe_float(data.at[date, "Low"])
+                day_high = safe_float(data.at[date, "High"])
+
+                if day_low > 0 and day_low < safe_float(position.get("min_low_price")):
+                    position["min_low_price"] = day_low
+                    position["mae_date"] = date
+
+                if day_high > 0 and day_high > safe_float(position.get("max_high_price")):
+                    position["max_high_price"] = day_high
+                    position["mfe_date"] = date
+
             exit_date = position.get("planned_exit_date")
 
             if exit_date is None or date < exit_date:
                 continue
-
-            data = market[ticker]
 
             if date not in data.index:
                 continue
@@ -1181,6 +1239,225 @@ def benchmark_return(start_date, end_date):
     except Exception as error:
         print(f"BACKTEST: błąd benchmarku WIG: {error}")
         return None
+
+
+# ============================================================
+# EKSPERYMENT ZASAD WYJŚCIA (TE SAME WEJŚCIA)
+# ============================================================
+
+def replay_fixed_trades_with_exit_policy(
+    market,
+    trades,
+    stop_loss_pct=None,
+    take_profit_pct=None
+):
+    """Testuje wyjście SL/TP na stałej liście wejść i wielkości pozycji.
+
+    Wykorzystuje dzienne OHLC. Jeśli SL i TP zostaną naruszone w tej samej
+    świecy, przyjmuje konserwatywnie SL jako pierwszy. Przy luce przez poziom
+    realizuje wyjście po cenie Open. Koszty pozostają takie jak w bazowym modelu.
+    """
+    if stop_loss_pct is not None and stop_loss_pct <= 0:
+        raise ValueError("stop_loss_pct musi być dodatni.")
+    if take_profit_pct is not None and take_profit_pct <= 0:
+        raise ValueError("take_profit_pct musi być dodatni.")
+
+    adjusted_trades = []
+    stop_exits = 0
+    target_exits = 0
+    time_exits = 0
+
+    for trade in trades:
+        ticker = trade["ticker"]
+        data = market.get(ticker)
+        if data is None or data.empty:
+            raise ValueError(
+                f"Brak danych OHLC dla transakcji {ticker}."
+            )
+
+        entry_date = pd.Timestamp(trade["entry_date"]).normalize()
+        base_exit_date = pd.Timestamp(trade["exit_date"]).normalize()
+        entry_price = safe_float(trade["entry_price"])
+        shares = int(trade["shares"])
+
+        if entry_price <= 0 or shares <= 0:
+            raise ValueError(
+                f"Nieprawidłowa cena wejścia lub liczba akcji: {ticker}."
+            )
+
+        stop_price = (
+            entry_price * (1 - stop_loss_pct / 100)
+            if stop_loss_pct is not None else None
+        )
+        target_price = (
+            entry_price * (1 + take_profit_pct / 100)
+            if take_profit_pct is not None else None
+        )
+
+        period = data.loc[
+            (data.index >= entry_date)
+            & (data.index <= base_exit_date)
+        ]
+
+        exit_price = safe_float(trade["exit_price"])
+        exit_date = base_exit_date
+        if period.empty:
+            raise ValueError(
+                f"Brak świec w okresie transakcji: {ticker}."
+            )
+
+        exit_reason = "TIME"
+        min_low = entry_price
+        max_high = entry_price
+        mae_date = entry_date
+        mfe_date = entry_date
+
+        for date, row in period.iterrows():
+            day_open = safe_float(row.get("Open"))
+            day_low = safe_float(row.get("Low"))
+            day_high = safe_float(row.get("High"))
+
+            if day_low > 0 and day_low < min_low:
+                min_low = day_low
+                mae_date = date
+            if day_high > 0 and day_high > max_high:
+                max_high = day_high
+                mfe_date = date
+
+            # Dzienna świeca nie pokazuje kolejności ruchu. Gdy oba poziomy
+            # zostały dotknięte, pierwszeństwo ma stop-loss (wariant ostrożny).
+            stop_hit = False
+            target_hit = False
+
+            if stop_price is not None:
+                if day_open > 0 and day_open <= stop_price:
+                    exit_price = day_open
+                    exit_reason = "STOP_GAP"
+                    stop_hit = True
+                elif day_low > 0 and day_low <= stop_price:
+                    exit_price = stop_price
+                    exit_reason = "STOP"
+                    stop_hit = True
+
+            if stop_hit:
+                exit_date = pd.Timestamp(date).normalize()
+                break
+
+            if target_price is not None:
+                if day_open > 0 and day_open >= target_price:
+                    exit_price = day_open
+                    exit_reason = "TARGET_GAP"
+                    target_hit = True
+                elif day_high > 0 and day_high >= target_price:
+                    exit_price = target_price
+                    exit_reason = "TARGET"
+                    target_hit = True
+
+            if target_hit:
+                exit_date = pd.Timestamp(date).normalize()
+                break
+
+        if exit_reason.startswith("STOP"):
+            stop_exits += 1
+        elif exit_reason.startswith("TARGET"):
+            target_exits += 1
+        else:
+            time_exits += 1
+            # Dla wyjścia czasowego utrzymujemy bazową cenę zamknięcia.
+            exit_price = safe_float(trade["exit_price"])
+            exit_date = base_exit_date
+
+        buy = transaction_cost_breakdown(entry_price, shares)
+        sell = transaction_cost_breakdown(exit_price, shares)
+
+        gross_profit = sell["gross"] - buy["gross"]
+        net_profit = (
+            gross_profit
+            - buy["commission"]
+            - buy["slippage"]
+            - sell["commission"]
+            - sell["slippage"]
+        )
+
+        adjusted = dict(trade)
+        adjusted.update({
+            "exit_date": exit_date,
+            "exit_price": exit_price,
+            "exit_reason": exit_reason,
+            "gross_profit": gross_profit,
+            "net_profit": net_profit,
+            "buy_commission": buy["commission"],
+            "sell_commission": sell["commission"],
+            "buy_slippage": buy["slippage"],
+            "sell_slippage": sell["slippage"],
+            "mae_pct": (min_low / entry_price - 1) * 100,
+            "mfe_pct": (max_high / entry_price - 1) * 100,
+            "mae_pl": (min_low - entry_price) * shares,
+            "mfe_pl": (max_high - entry_price) * shares,
+            "mae_date": mae_date,
+            "mfe_date": mfe_date
+        })
+        adjusted_trades.append(adjusted)
+
+    if len(adjusted_trades) != len(trades):
+        raise ValueError(
+            "Test wyjść nie rozliczył wszystkich transakcji bazowych."
+        )
+
+    stats = _trade_group_statistics(adjusted_trades)
+    net_profit = sum(
+        safe_float(trade.get("net_profit")) for trade in adjusted_trades
+    )
+    gross_profit = sum(
+        safe_float(trade.get("gross_profit")) for trade in adjusted_trades
+    )
+
+    return {
+        "trades": len(adjusted_trades),
+        "net_profit": net_profit,
+        "gross_profit": gross_profit,
+        "net_return_on_initial_capital": (
+            net_profit / INITIAL_CAPITAL * 100 if INITIAL_CAPITAL else 0.0
+        ),
+        "average_net": stats["average_net"],
+        "median_net": stats["median_net"],
+        "win_rate": stats["win_rate"],
+        "profit_factor": stats["profit_factor"],
+        "stop_exits": stop_exits,
+        "target_exits": target_exits,
+        "time_exits": time_exits,
+        "average_mae_pct": (
+            sum(safe_float(t.get("mae_pct")) for t in adjusted_trades)
+            / len(adjusted_trades) if adjusted_trades else 0.0
+        ),
+        "average_mfe_pct": (
+            sum(safe_float(t.get("mfe_pct")) for t in adjusted_trades)
+            / len(adjusted_trades) if adjusted_trades else 0.0
+        )
+    }
+
+
+def run_exit_policy_comparison(market, fixed_trades):
+    """Mały zestaw testów wyjścia na tych samych wejściach OOS."""
+    policies = {
+        "A_time_only_3_sessions": (None, None),
+        "B_stop_2_pct": (2.0, None),
+        "C_stop_3_pct": (3.0, None),
+        "D_target_2_pct": (None, 2.0),
+        "E_target_3_pct": (None, 3.0),
+        "F_stop_2_target_3": (2.0, 3.0),
+        "G_stop_3_target_4": (3.0, 4.0)
+    }
+
+    return {
+        name: replay_fixed_trades_with_exit_policy(
+            market,
+            fixed_trades,
+            stop_loss_pct=stop_loss,
+            take_profit_pct=take_profit
+        )
+        for name, (stop_loss, take_profit) in policies.items()
+    }
 
 
 # ============================================================
@@ -1437,7 +1714,8 @@ def empty_backtest_report(instruments_count=0, calendar_sessions=0):
         "score_filter_comparison": {},
         "confirmation_comparison": {},
         "entry_timing_comparison": {},
-        "cost_sensitivity_comparison": {}
+        "cost_sensitivity_comparison": {},
+        "exit_policy_comparison": {}
     }
 
 
@@ -1515,7 +1793,8 @@ def run_backtest(instruments):
             calendar,
             test_start,
             test_end,
-            holding
+            holding,
+            include_trade_details=(holding == DEFAULT_HOLDING_SESSIONS)
         )
 
         holding_comparison[holding] = {
@@ -1526,6 +1805,33 @@ def run_backtest(instruments):
     selected = holding_comparison[
         DEFAULT_HOLDING_SESSIONS
     ]
+
+    # --------------------------------------------------------
+    # EKSPERYMENT ZASAD WYJŚCIA NA TYCH SAMYCH WEJŚCIACH
+    # --------------------------------------------------------
+
+    fixed_entry_trades = selected["out_of_sample"].get("trade_details", [])
+    exit_policy_comparison = run_exit_policy_comparison(
+        market,
+        fixed_entry_trades
+    )
+
+    baseline_exit_net = safe_float(
+        exit_policy_comparison.get("A_time_only_3_sessions", {}).get("net_profit")
+    )
+    baseline_portfolio_net = safe_float(
+        selected["out_of_sample"].get("net_profit")
+    )
+    if not math.isclose(
+        baseline_exit_net,
+        baseline_portfolio_net,
+        rel_tol=0.0,
+        abs_tol=0.01
+    ):
+        raise RuntimeError(
+            "Test wyjść nie zgadza się z bazowym wynikiem transakcji: "
+            f"{baseline_exit_net:.2f} vs {baseline_portfolio_net:.2f} PLN."
+        )
 
     # --------------------------------------------------------
     # EKSPERYMENT FILTRA PUNKTACJI A/B/C
@@ -1634,7 +1940,8 @@ def run_backtest(instruments):
         "score_filter_comparison": score_filter_comparison,
         "confirmation_comparison": confirmation_comparison,
         "entry_timing_comparison": entry_timing_comparison,
-        "cost_sensitivity_comparison": cost_sensitivity_comparison
+        "cost_sensitivity_comparison": cost_sensitivity_comparison,
+        "exit_policy_comparison": exit_policy_comparison
     }
 
     # ========================================================
@@ -1763,6 +2070,28 @@ def run_backtest(instruments):
                 f"Łączny wynik: {stats['net_profit']:+.2f} PLN | "
                 f"Skuteczność: {stats['win_rate']:.1f}%"
             )
+
+    # --------------------------------------------------------
+    # RAPORT MAE / MFE I TESTÓW ZASAD WYJŚCIA
+    # --------------------------------------------------------
+
+    print("\n" + "=" * 65)
+    print("TESTY ZASAD WYJŚCIA (TE SAME WEJŚCIA, OOS, 3 SESJE)")
+    print("Wyniki są sumą P/L na stałej liście wejść i liczbie akcji.")
+    print("Nie przeliczają ponownie dostępności gotówki ani nowych wejść.")
+    print("=" * 65)
+
+    for variant, stats in exit_policy_comparison.items():
+        pf = stats["profit_factor"]
+        pf_text = "∞" if math.isinf(pf) else f"{pf:.2f}"
+        print(
+            f"{variant}: netto {stats['net_profit']:+,.2f} PLN | "
+            f"zwrot od kapitału początkowego "
+            f"{stats['net_return_on_initial_capital']:+.2f}% | "
+            f"PF {pf_text} | wygrane {stats['win_rate']:.1f}% | "
+            f"SL {stats['stop_exits']} | TP {stats['target_exits']} | "
+            f"czas {stats['time_exits']}"
+        )
 
     # --------------------------------------------------------
     # RAPORT FILTRA PUNKTACJI
