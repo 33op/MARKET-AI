@@ -378,11 +378,144 @@ def calculate_profit_factor(trades):
     return profits / losses
 
 
+def _trade_brief(trade):
+    """Zwraca prosty, bezpieczny do raportowania opis transakcji."""
+    entry_date = pd.Timestamp(trade.get("entry_date"))
+    exit_date = pd.Timestamp(trade.get("exit_date"))
+
+    holding_days = (exit_date - entry_date).days
+    total_cost = (
+        safe_float(trade.get("buy_commission"))
+        + safe_float(trade.get("sell_commission"))
+        + safe_float(trade.get("buy_slippage"))
+        + safe_float(trade.get("sell_slippage"))
+    )
+
+    return {
+        "ticker": str(trade.get("ticker", "BRAK")),
+        "entry_date": entry_date.strftime("%Y-%m-%d"),
+        "exit_date": exit_date.strftime("%Y-%m-%d"),
+        "entry_score": int(safe_float(trade.get("entry_score"))),
+        "shares": int(safe_float(trade.get("shares"))),
+        "entry_price": safe_float(trade.get("entry_price")),
+        "exit_price": safe_float(trade.get("exit_price")),
+        "gross_profit": safe_float(trade.get("gross_profit")),
+        "net_profit": safe_float(trade.get("net_profit")),
+        "total_costs": total_cost,
+        "holding_days": holding_days
+    }
+
+
+def _trade_group_statistics(trades):
+    """Statystyki grupy transakcji, liczone na wyniku netto."""
+    if not trades:
+        return {
+            "trades": 0,
+            "gross_profit": 0.0,
+            "net_profit": 0.0,
+            "average_net": 0.0,
+            "median_net": 0.0,
+            "win_rate": 0.0,
+            "average_win": 0.0,
+            "average_loss": 0.0,
+            "profit_factor": 0.0
+        }
+
+    net_values = [safe_float(trade.get("net_profit")) for trade in trades]
+    winners = [value for value in net_values if value > 0]
+    losers = [value for value in net_values if value < 0]
+
+    average_win = sum(winners) / len(winners) if winners else 0.0
+    average_loss = sum(losers) / len(losers) if losers else 0.0
+    loss_size = abs(average_loss)
+
+    return {
+        "trades": len(trades),
+        "gross_profit": sum(
+            safe_float(trade.get("gross_profit")) for trade in trades
+        ),
+        "net_profit": sum(net_values),
+        "average_net": sum(net_values) / len(net_values),
+        "median_net": float(pd.Series(net_values).median()),
+        "win_rate": len(winners) / len(trades) * 100,
+        "average_win": average_win,
+        "average_loss": average_loss,
+        "win_loss_ratio": (
+            average_win / loss_size if loss_size > 0 else None
+        ),
+        "profit_factor": calculate_profit_factor(trades)
+    }
+
+
+def build_trade_diagnostics(trades):
+    """Buduje diagnostykę transakcji i miesięczny rozkład wyniku.
+
+    Wynik miesięczny przypisujemy do miesiąca zamknięcia pozycji,
+    ponieważ dopiero wtedy zysk lub strata są zrealizowane.
+    """
+    net_values = [safe_float(trade.get("net_profit")) for trade in trades]
+    winners = [trade for trade in trades if safe_float(trade.get("net_profit")) > 0]
+    losers = [trade for trade in trades if safe_float(trade.get("net_profit")) < 0]
+    breakeven = [trade for trade in trades if safe_float(trade.get("net_profit")) == 0]
+
+    winner_values = [safe_float(trade.get("net_profit")) for trade in winners]
+    loser_values = [safe_float(trade.get("net_profit")) for trade in losers]
+
+    average_win = sum(winner_values) / len(winner_values) if winner_values else 0.0
+    average_loss = sum(loser_values) / len(loser_values) if loser_values else 0.0
+
+    sorted_winners = sorted(
+        winners, key=lambda trade: safe_float(trade.get("net_profit")), reverse=True
+    )
+    sorted_losers = sorted(
+        losers, key=lambda trade: safe_float(trade.get("net_profit"))
+    )
+
+    monthly_groups = {}
+    for trade in trades:
+        try:
+            month = pd.Timestamp(trade.get("exit_date")).strftime("%Y-%m")
+        except Exception:
+            month = "BRAK_DATY"
+        monthly_groups.setdefault(month, []).append(trade)
+
+    monthly_breakdown = {}
+    for month in sorted(monthly_groups):
+        month_trades = monthly_groups[month]
+        stats = _trade_group_statistics(month_trades)
+        stats["total_costs"] = sum(
+            safe_float(trade.get("buy_commission"))
+            + safe_float(trade.get("sell_commission"))
+            + safe_float(trade.get("buy_slippage"))
+            + safe_float(trade.get("sell_slippage"))
+            for trade in month_trades
+        )
+        monthly_breakdown[month] = stats
+
+    return {
+        "winning_trades": len(winners),
+        "losing_trades": len(losers),
+        "breakeven_trades": len(breakeven),
+        "average_win": average_win,
+        "average_loss": average_loss,
+        "win_loss_ratio": (
+            average_win / abs(average_loss) if average_loss < 0 else None
+        ),
+        "median_trade": float(pd.Series(net_values).median()) if net_values else 0.0,
+        "best_trade": _trade_brief(sorted_winners[0]) if sorted_winners else None,
+        "worst_trade": _trade_brief(sorted_losers[0]) if sorted_losers else None,
+        "top_winners": [_trade_brief(trade) for trade in sorted_winners[:5]],
+        "top_losers": [_trade_brief(trade) for trade in sorted_losers[:5]],
+        "monthly_breakdown": monthly_breakdown
+    }
+
+
 def summarize_period(
     starting_capital,
     ending_capital,
     equity_curve,
-    trades
+    trades,
+    include_trade_diagnostics=True
 ):
     net_return = (
         (ending_capital / starting_capital) - 1
@@ -476,11 +609,17 @@ def summarize_period(
             if trade["net_profit"] > 0
         )
 
+        group_stats = _trade_group_statistics(group)
         score_breakdown[score] = {
             "trades": len(group),
             "net_profit": group_net_profit,
             "average_net": group_net_profit / len(group),
-            "win_rate": group_wins / len(group) * 100
+            "win_rate": group_wins / len(group) * 100,
+            "average_win": group_stats["average_win"],
+            "average_loss": group_stats["average_loss"],
+            "win_loss_ratio": group_stats.get("win_loss_ratio"),
+            "median_net": group_stats["median_net"],
+            "profit_factor": group_stats["profit_factor"]
         }
 
     gross_return = (
@@ -517,6 +656,10 @@ def summarize_period(
         "transaction_cost_pct": transaction_cost_pct,
         "trades_by_ticker": dict(
             Counter(trade["ticker"] for trade in trades)
+        ),
+        "trade_diagnostics": (
+            build_trade_diagnostics(trades)
+            if include_trade_diagnostics else {}
         )
     }
 
@@ -1208,7 +1351,8 @@ def replay_fixed_trades_with_costs(
         INITIAL_CAPITAL,
         ending_capital,
         equity_curve,
-        adjusted_trades
+        adjusted_trades,
+        include_trade_diagnostics=False
     )
 
     result["reconciliation_error"] = (
