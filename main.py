@@ -393,6 +393,76 @@ def format_backtest_results(results):
             f"Profit factor: {profit_factor:.2f}"
         )
 
+    # --------------------------------------------------------
+    # EKSPERYMENT WRAŻLIWOŚCI NA KOSZTY (18 SCENARIUSZY x 2)
+    # --------------------------------------------------------
+
+    cost_comparison = results.get("cost_sensitivity_comparison", {})
+
+    if isinstance(cost_comparison, dict) and cost_comparison:
+        lines.extend([
+            "",
+            "**WRAŻLIWOŚĆ NA KOSZTY: 3 I 5 SESJI (36 SCENARIUSZY)**",
+            "Stawki prowizji i poślizgu dotyczą osobno kupna oraz sprzedaży.",
+            "W ramach każdego horyzontu scenariusze odtwarzają tę samą listę transakcji."
+        ])
+
+        def scenario_rate(scenario_key, rate_name):
+            for part in str(scenario_key).split("__"):
+                if part.startswith(rate_name + "_"):
+                    try:
+                        return float(part[len(rate_name) + 1:].replace("%", ""))
+                    except (TypeError, ValueError):
+                        return float("inf")
+            return float("inf")
+
+        for holding in (3, 5):
+            prefix = f"holding_{holding}_sessions__"
+            scenarios = [
+                (key, value)
+                for key, value in cost_comparison.items()
+                if str(key).startswith(prefix) and isinstance(value, dict)
+            ]
+            scenarios.sort(key=lambda item: (
+                scenario_rate(item[0], "commission"),
+                scenario_rate(item[0], "slippage")
+            ))
+
+            lines.extend([
+                "",
+                f"**KOSZTY: {holding} SESJE ({len(scenarios)}/18 SCENARIUSZY)**"
+            ])
+
+            if not scenarios:
+                lines.append("Brak wyników dla tego horyzontu.")
+                continue
+
+            for scenario_key, scenario in scenarios:
+                commission_pct = scenario_rate(scenario_key, "commission")
+                slippage_pct = scenario_rate(scenario_key, "slippage")
+                pf = scenario.get("profit_factor", 0)
+                pf_text = (
+                    "∞" if isinstance(pf, (int, float)) and math.isinf(pf)
+                    else f"{safe_float(pf):.2f}"
+                )
+
+                lines.append(
+                    f"Prow. {commission_pct:.2f}% | Pośl. {slippage_pct:.2f}%: "
+                    f"{safe_float(scenario.get('return')):+.2f}% | "
+                    f"kap. {money(scenario.get('ending_capital', 0))} | "
+                    f"DD {safe_float(scenario.get('drawdown')):.2f}% | "
+                    f"n={scenario.get('trades', 0)} | PF {pf_text} | "
+                    f"prow. {money(scenario.get('total_commission', 0))} | "
+                    f"pośl. {money(scenario.get('total_slippage', 0))} | "
+                    f"koszty {money(scenario.get('total_transaction_costs', 0))}"
+                )
+    else:
+        lines.extend([
+            "",
+            "**WRAŻLIWOŚĆ NA KOSZTY**",
+            "Brak danych cost_sensitivity_comparison."
+        ])
+
     benchmark = results.get("benchmark")
 
     lines.extend([
