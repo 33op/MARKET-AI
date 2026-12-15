@@ -242,6 +242,80 @@ def format_backtest_results(results):
 
     score_breakdown = selected_test.get("score_breakdown", {})
 
+    # --------------------------------------------------------
+    # DIAGNOSTYKA TRANSAKCJI DLA DOMYŚLNEGO HORYZONTU
+    # --------------------------------------------------------
+
+    diagnostics = selected_test.get("trade_diagnostics", {})
+
+    if isinstance(diagnostics, dict) and diagnostics:
+        ratio = diagnostics.get("win_loss_ratio")
+        ratio_text = f"{safe_float(ratio):.2f}" if ratio is not None else "brak"
+
+        lines.extend([
+            "",
+            f"**DIAGNOSTYKA TRANSAKCJI ({selected_holding} SESJE, OOS)**",
+            (
+                f"Wygrane: {diagnostics.get('winning_trades', 0)} | "
+                f"Przegrane: {diagnostics.get('losing_trades', 0)} | "
+                f"Bez zmiany: {diagnostics.get('breakeven_trades', 0)}"
+            ),
+            (
+                f"Średnia wygrana: {money(diagnostics.get('average_win', 0))} | "
+                f"Średnia strata: {money(diagnostics.get('average_loss', 0))}"
+            ),
+            (
+                f"Śr. wygrana / śr. strata: {ratio_text} | "
+                f"Mediana transakcji: {money(diagnostics.get('median_trade', 0))}"
+            )
+        ])
+
+        def format_trade_line(trade):
+            if not isinstance(trade, dict):
+                return None
+            return (
+                f"{trade.get('ticker', 'BRAK')} | "
+                f"{safe_float(trade.get('net_profit')):+.2f} PLN | "
+                f"{trade.get('entry_score', 0)}/10 | "
+                f"{trade.get('entry_date', '?')} → {trade.get('exit_date', '?')} | "
+                f"koszty {money(trade.get('total_costs', 0))}"
+            )
+
+        top_winners = diagnostics.get("top_winners", [])
+        top_losers = diagnostics.get("top_losers", [])
+
+        lines.extend(["", "**5 NAJWIĘKSZYCH ZYSKÓW**"])
+        if top_winners:
+            lines.extend(
+                line for line in (format_trade_line(item) for item in top_winners)
+                if line
+            )
+        else:
+            lines.append("Brak zyskownych transakcji.")
+
+        lines.extend(["", "**5 NAJWIĘKSZYCH STRAT**"])
+        if top_losers:
+            lines.extend(
+                line for line in (format_trade_line(item) for item in top_losers)
+                if line
+            )
+        else:
+            lines.append("Brak stratnych transakcji.")
+
+        monthly = diagnostics.get("monthly_breakdown", {})
+        lines.extend(["", "**WYNIKI MIESIĘCZNE (MIESIĄC ZAMKNIĘCIA POZYCJI)**"])
+        if monthly:
+            for month, stats in sorted(monthly.items()):
+                lines.append(
+                    f"{month}: n={stats.get('trades', 0)} | "
+                    f"netto={safe_float(stats.get('net_profit')):+.0f} PLN | "
+                    f"śr.={safe_float(stats.get('average_net')):+.1f} PLN | "
+                    f"wygrane={safe_float(stats.get('win_rate')):.0f}% | "
+                    f"koszty={money(stats.get('total_costs', 0))}"
+                )
+        else:
+            lines.append("Brak danych miesięcznych.")
+
     lines.append("")
     lines.append(
         f"**SKUTECZNOŚĆ WEDŁUG PUNKTACJI "
@@ -256,12 +330,22 @@ def format_backtest_results(results):
             if not isinstance(stats, dict):
                 continue
 
+            score_pf = stats.get("profit_factor", 0)
+            score_pf_text = (
+                "∞"
+                if isinstance(score_pf, (int, float)) and math.isinf(score_pf)
+                else f"{safe_float(score_pf):.2f}"
+            )
+
             lines.append(
                 f"{score}/10: "
                 f"n={stats.get('trades', 0)}, "
                 f"netto={safe_float(stats.get('net_profit')):+.0f} PLN, "
                 f"śr.={safe_float(stats.get('average_net')):+.1f} PLN, "
-                f"wygrane={safe_float(stats.get('win_rate')):.0f}%"
+                f"wygrane={safe_float(stats.get('win_rate')):.0f}% | "
+                f"śr. wygrana={safe_float(stats.get('average_win')):+.1f} PLN | "
+                f"śr. strata={safe_float(stats.get('average_loss')):+.1f} PLN | "
+                f"PF={score_pf_text}"
             )
     else:
         lines.append("Brak danych score_breakdown.")
