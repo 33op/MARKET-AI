@@ -395,5 +395,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-17",
+        "capital": 20000.0,
+        "cash": 2175.5999999999985,
+        "positions": [
+            {
+                "ticker": "LWB.WA",
+                "price": 26.45,
+                "shares": 226
+            },
+            {
+                "ticker": "CDR.WA",
+                "price": 295.2,
+                "shares": 20
+            },
+            {
+                "ticker": "1AT.WA",
+                "price": 63.9,
+                "shares": 93
+            }
+        ],
+        "forward_returns": {}
     }
 ]
