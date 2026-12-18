@@ -418,5 +418,28 @@
             }
         ],
         "forward_returns": {}
+    },
+    {
+        "date": "2026-12-18",
+        "capital": 20000.0,
+        "cash": 2100.8499999999985,
+        "positions": [
+            {
+                "ticker": "EUR.WA",
+                "price": 5.075,
+                "shares": 1182
+            },
+            {
+                "ticker": "CDR.WA",
+                "price": 295.7,
+                "shares": 20
+            },
+            {
+                "ticker": "FRO.WA",
+                "price": 30.7,
+                "shares": 195
+            }
+        ],
+        "forward_returns": {}
     }
 ]
