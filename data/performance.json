@@ -12686,8 +12686,35 @@
         "signal": "NEGATYWNY",
         "risk": "PODWYZSZONE",
         "confirmed_days": 0,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.31,
+            "5_sessions": 3.47,
+            "10_sessions": 4.82
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-11-26",
+                "entry_price": 272.89218,
+                "exit_date": "2026-11-26",
+                "exit_price": 276.477631,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-11-26",
+                "entry_price": 272.89218,
+                "exit_date": "2026-12-02",
+                "exit_price": 282.35379,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "10_sessions": {
+                "entry_date": "2026-11-26",
+                "entry_price": 272.89218,
+                "exit_date": "2026-12-09",
+                "exit_price": 286.038818,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CIG.WA",
@@ -24548,8 +24575,35 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 2,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 2.68,
+            "5_sessions": 4.85,
+            "10_sessions": 9.26
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 275.282482,
+                "exit_date": "2026-12-01",
+                "exit_price": 282.652557,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 275.282482,
+                "exit_date": "2026-12-07",
+                "exit_price": 288.628296,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "10_sessions": {
+                "entry_date": "2026-12-01",
+                "entry_price": 275.282482,
+                "exit_date": "2026-12-14",
+                "exit_price": 300.778992,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CIG.WA",
@@ -39370,8 +39424,35 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": 1.86,
+            "5_sessions": 3.8,
+            "10_sessions": 4.32
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-07",
+                "entry_price": 283.349737,
+                "exit_date": "2026-12-07",
+                "exit_price": 288.628296,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-12-07",
+                "entry_price": 283.349737,
+                "exit_date": "2026-12-11",
+                "exit_price": 294.106049,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "10_sessions": {
+                "entry_date": "2026-12-07",
+                "entry_price": 283.349737,
+                "exit_date": "2026-12-18",
+                "exit_price": 295.600006,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CIG.WA",
@@ -43283,8 +43364,27 @@
         "signal": "POZYTYWNY",
         "risk": "UMIARKOWANE",
         "confirmed_days": 3,
-        "forward_returns": {},
-        "evaluation_version": 3
+        "forward_returns": {
+            "1_sessions": -1.41,
+            "5_sessions": 4.21
+        },
+        "evaluation_version": 3,
+        "evaluation_details": {
+            "1_sessions": {
+                "entry_date": "2026-12-08",
+                "entry_price": 288.62829,
+                "exit_date": "2026-12-08",
+                "exit_price": 284.544891,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            },
+            "5_sessions": {
+                "entry_date": "2026-12-08",
+                "entry_price": 288.62829,
+                "exit_date": "2026-12-14",
+                "exit_price": 300.778992,
+                "method": "NEXT_SESSION_OPEN_TO_HORIZON_CLOSE"
+            }
+        }
     },
     {
         "ticker": "CIG.WA",
