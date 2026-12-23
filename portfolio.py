@@ -1,4 +1,3 @@
-
 import json
 import os
 import math
@@ -45,6 +44,13 @@ def load_history():
 
 def save_history(history):
     os.makedirs(DATA_DIR, exist_ok=True)
+
+    # Sortujemy po dacie, aby historia była czytelna i poprawnie
+    # liczona niezależnie od kolejności przebiegów.
+    history = sorted(
+        history,
+        key=lambda item: str(item.get("date", "")) if isinstance(item, dict) else ""
+    )
 
     temporary_file = DATA_FILE + ".tmp"
 
@@ -246,10 +252,12 @@ def download_prices(tickers):
                     )[ticker]
 
                 else:
+                    print(f"PORTFEL: Brak kolumny Close dla {ticker}")
                     continue
 
             else:
                 if "Close" not in data.columns:
+                    print("PORTFEL: Brak kolumny Close w danych.")
                     continue
 
                 close = data["Close"]
@@ -278,12 +286,16 @@ def download_prices(tickers):
                     for date, price in close.items()
                     if valid_number(price) and float(price) > 0
                 }
+            else:
+                print(f"PORTFEL: Za malo notowan dla {ticker}")
 
         except Exception as error:
             print(
                 f"PORTFEL: Nie mozna odczytac "
                 f"{ticker}: {error}"
             )
+
+    print(f"PORTFEL: Pobrano dane dla {len(output)} z {len(tickers)} instrumentow.")
 
     return output
 
@@ -292,6 +304,7 @@ def evaluate_snapshot(snapshot, price_data):
     snapshot_date = parse_date(snapshot.get("date"))
 
     if snapshot_date is None:
+        print("PORTFEL: Nieprawidlowa data migawki.")
         return
 
     positions = snapshot.get("positions", [])
@@ -303,15 +316,29 @@ def evaluate_snapshot(snapshot, price_data):
 
     required_tickers = tickers + [BENCHMARK]
 
-    if any(
-        ticker not in price_data
-        for ticker in required_tickers
-    ):
+    missing_tickers = [
+        ticker for ticker in required_tickers
+        if ticker not in price_data
+    ]
+
+    if missing_tickers:
+        print(
+            f"PORTFEL {snapshot['date']}: brak danych dla "
+            f"{missing_tickers}"
+        )
         return
 
-    for ticker in required_tickers:
-        if snapshot_date not in price_data[ticker]:
-            return
+    missing_dates = [
+        ticker for ticker in required_tickers
+        if snapshot_date not in price_data[ticker]
+    ]
+
+    if missing_dates:
+        print(
+            f"PORTFEL {snapshot['date']}: brak notowania w dniu "
+            f"analizy dla {missing_dates}"
+        )
+        return
 
     common_dates = None
 
@@ -329,6 +356,10 @@ def evaluate_snapshot(snapshot, price_data):
         )
 
     if not common_dates:
+        print(
+            f"PORTFEL {snapshot['date']}: brak wspolnych sesji "
+            f"po dniu analizy."
+        )
         return
 
     future_dates = sorted(common_dates)
@@ -346,6 +377,10 @@ def evaluate_snapshot(snapshot, price_data):
             continue
 
         if len(future_dates) < horizon:
+            print(
+                f"PORTFEL {snapshot['date']}: za malo sesji "
+                f"dla horyzontu {horizon}."
+            )
             continue
 
         target_date = future_dates[horizon - 1]
@@ -367,6 +402,10 @@ def evaluate_snapshot(snapshot, price_data):
             portfolio_value += shares * future_price
 
         if portfolio_value is None or capital <= 0:
+            print(
+                f"PORTFEL {snapshot['date']}: brak ceny w dniu "
+                f"{target_date} dla horyzontu {horizon}."
+            )
             continue
 
         benchmark_start = price_data[BENCHMARK][snapshot_date]
@@ -417,6 +456,7 @@ def evaluate_history(history):
             pending.append(snapshot)
 
     if not pending:
+        print("PORTFEL: Brak migawek do uzupelnienia wynikow.")
         return history
 
     tickers = {BENCHMARK}
@@ -431,6 +471,7 @@ def evaluate_history(history):
     price_data = download_prices(tickers)
 
     if not price_data:
+        print("PORTFEL: Nie udalo sie pobrac cen - wyniki nie zostana policzone.")
         return history
 
     for snapshot in pending:
