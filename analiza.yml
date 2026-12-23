@@ -1,0 +1,23 @@
+name: ANALIZA 9
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analiza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python analiza_9.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transakcje
+          path: transakcje.csv
