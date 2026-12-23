@@ -25,7 +25,7 @@ SLIPPAGE_RATE = 0.001
 HOLDING_PERIODS = [3, 5, 7, 10, 15]
 DEFAULT_HOLDING_SESSIONS = 3
 
-BENCHMARK = "^WIG"
+BENCHMARK = "WIG20.WA"
 
 
 # ============================================================
