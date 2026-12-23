@@ -6,15 +6,17 @@ from collections import Counter
 import yfinance as yf
 import pandas as pd
 
+from instruments import INSTRUMENTS
 
-VERSION = "13.2"
+
+VERSION = "13.3"
 
 DATA_DIR = "data"
 DATA_FILE = os.path.join(DATA_DIR, "portfolio_history.json")
 
-# Kandydaci na benchmark. Program użyje pierwszego, który zwróci dane.
-BENCHMARK_CANDIDATES = ["WIG20.WA", "^WIG20", "WIG.WA", "^WIG"]
-BENCHMARK = BENCHMARK_CANDIDATES[0]
+# Yahoo nie zwraca danych dla indeksów WIG, dlatego benchmarkiem jest
+# indeks równej wagi z spółek w INSTRUMENTS (budowany w kodzie).
+BENCHMARK = "EW_UNIVERSE"
 
 HISTORY_PERIOD = "2y"
 HORIZONS = [1, 5, 10]
@@ -306,20 +308,34 @@ def download_prices(tickers):
     return output
 
 
-def choose_benchmark(price_data):
-    global BENCHMARK
+def build_equal_weight_benchmark(price_data):
+    """
+    Buduje indeks rownej wagi z dziennych zwrotow spolek z INSTRUMENTS.
+    Poziom indeksu startuje od 100. Brak notowania spolki w danym dniu
+    nie wplywa na srednia tego dnia.
+    """
+    series_by_ticker = {
+        ticker: series
+        for ticker, series in price_data.items()
+        if ticker in INSTRUMENTS and len(series) >= 2
+    }
 
-    for candidate in BENCHMARK_CANDIDATES:
-        if candidate in price_data and len(price_data[candidate]) >= 2:
-            BENCHMARK = candidate
-            print(f"PORTFEL: Benchmark ustawiony na {BENCHMARK}")
-            return True
+    if len(series_by_ticker) < 10:
+        return {}
 
-    print(
-        "PORTFEL: Zaden benchmark nie zwrocil danych: "
-        + ", ".join(BENCHMARK_CANDIDATES)
-    )
-    return False
+    table = pd.DataFrame(series_by_ticker).sort_index()
+    daily_returns = table.pct_change(fill_method=None)
+    mean_returns = daily_returns.mean(axis=1, skipna=True).fillna(0.0)
+
+    dates = list(table.index)
+    level = 100.0
+    benchmark = {dates[0]: level}
+
+    for date, mean_return in zip(dates[1:], mean_returns.iloc[1:]):
+        level *= 1 + float(mean_return)
+        benchmark[date] = level
+
+    return benchmark
 
 
 def evaluate_snapshot(snapshot, price_data):
@@ -456,7 +472,7 @@ def evaluate_snapshot(snapshot, price_data):
             f"PORTFEL {snapshot['date']} | "
             f"{horizon} sesji | "
             f"Portfel: {portfolio_return:+.2f}% | "
-            f"WIG: {benchmark_return:+.2f}% | "
+            f"Benchmark: {benchmark_return:+.2f}% | "
             f"Przewaga: {excess_return:+.2f}%"
         )
 
@@ -481,7 +497,7 @@ def evaluate_history(history):
         print("PORTFEL: Brak migawek do uzupelnienia wynikow.")
         return history
 
-    tickers = set(BENCHMARK_CANDIDATES)
+    tickers = set(INSTRUMENTS)
 
     for snapshot in pending:
         for position in snapshot.get("positions", []):
@@ -496,8 +512,14 @@ def evaluate_history(history):
         print("PORTFEL: Nie udalo sie pobrac cen - wyniki nie zostana policzone.")
         return history
 
-    if not choose_benchmark(price_data):
+    benchmark = build_equal_weight_benchmark(price_data)
+
+    if not benchmark:
+        print("PORTFEL: Za malo danych do zbudowania benchmarku.")
         return history
+
+    price_data[BENCHMARK] = benchmark
+    print(f"PORTFEL: Benchmark = {BENCHMARK} ({len(benchmark)} sesji)")
 
     for snapshot in pending:
         evaluate_snapshot(snapshot, price_data)
@@ -595,12 +617,12 @@ def format_statistics(statistics):
         )
 
         lines.append(
-            f"WIG: {benchmark['average']:+.2f}% "
+            f"Benchmark: {benchmark['average']:+.2f}% "
             f"(mediana {benchmark['median']:+.2f}%)"
         )
 
         lines.append(
-            f"Przewaga nad WIG: {excess['average']:+.2f}% "
+            f"Przewaga nad benchmarkiem: {excess['average']:+.2f}% "
             f"({excess['count']} prob)"
         )
 
