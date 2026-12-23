@@ -7,12 +7,15 @@ import yfinance as yf
 import pandas as pd
 
 
-VERSION = "13.1"
+VERSION = "13.2"
 
 DATA_DIR = "data"
 DATA_FILE = os.path.join(DATA_DIR, "portfolio_history.json")
 
-BENCHMARK = "^WIG"
+# Kandydaci na benchmark. Program użyje pierwszego, który zwróci dane.
+BENCHMARK_CANDIDATES = ["WIG20.WA", "^WIG20", "WIG.WA", "^WIG"]
+BENCHMARK = BENCHMARK_CANDIDATES[0]
+
 HISTORY_PERIOD = "2y"
 HORIZONS = [1, 5, 10]
 
@@ -45,8 +48,8 @@ def load_history():
 def save_history(history):
     os.makedirs(DATA_DIR, exist_ok=True)
 
-    # Sortujemy po dacie, aby historia była czytelna i poprawnie
-    # liczona niezależnie od kolejności przebiegów.
+    # Sortujemy po dacie, aby historia była czytelna
+    # niezależnie od kolejności przebiegów.
     history = sorted(
         history,
         key=lambda item: str(item.get("date", "")) if isinstance(item, dict) else ""
@@ -295,9 +298,28 @@ def download_prices(tickers):
                 f"{ticker}: {error}"
             )
 
-    print(f"PORTFEL: Pobrano dane dla {len(output)} z {len(tickers)} instrumentow.")
+    print(
+        f"PORTFEL: Pobrano dane dla {len(output)} "
+        f"z {len(tickers)} instrumentow."
+    )
 
     return output
+
+
+def choose_benchmark(price_data):
+    global BENCHMARK
+
+    for candidate in BENCHMARK_CANDIDATES:
+        if candidate in price_data and len(price_data[candidate]) >= 2:
+            BENCHMARK = candidate
+            print(f"PORTFEL: Benchmark ustawiony na {BENCHMARK}")
+            return True
+
+    print(
+        "PORTFEL: Zaden benchmark nie zwrocil danych: "
+        + ", ".join(BENCHMARK_CANDIDATES)
+    )
+    return False
 
 
 def evaluate_snapshot(snapshot, price_data):
@@ -459,7 +481,7 @@ def evaluate_history(history):
         print("PORTFEL: Brak migawek do uzupelnienia wynikow.")
         return history
 
-    tickers = {BENCHMARK}
+    tickers = set(BENCHMARK_CANDIDATES)
 
     for snapshot in pending:
         for position in snapshot.get("positions", []):
@@ -472,6 +494,9 @@ def evaluate_history(history):
 
     if not price_data:
         print("PORTFEL: Nie udalo sie pobrac cen - wyniki nie zostana policzone.")
+        return history
+
+    if not choose_benchmark(price_data):
         return history
 
     for snapshot in pending:
@@ -599,7 +624,7 @@ def update_portfolio_history(allocations, summary, results):
     statistics = get_statistics(history)
 
     print("\n" + "=" * 65)
-    print(f"MARKET AI {VERSION} - PORTFEL VS WIG")
+    print(f"MARKET AI {VERSION} - PORTFEL VS BENCHMARK")
     print("=" * 65)
     print(status)
     print(format_statistics(statistics))
