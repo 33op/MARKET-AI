@@ -1,46 +1,32 @@
 
-import yfinance as yf
+import requests
 import pandas as pd
+from io import StringIO
 
-print("YFINANCE VERSION:", yf.__version__)
+url = "https://stooq.com/q/d/l/?s=wig20&i=d"
 
-for ticker in ["WIG20.WA", "WIG.WA"]:
-    print(f"\n{'=' * 40}")
-    print("TEST:", ticker)
+print("TEST STQOO: WIG20")
+print("URL:", url)
 
-    try:
-        stock = yf.Ticker(ticker)
+try:
+    response = requests.get(url, timeout=30)
 
-        for period in ["5y", "max"]:
-            print(f"\n--- Ticker.history period={period} ---")
+    print("HTTP:", response.status_code)
+    print("Content-Type:", response.headers.get("Content-Type"))
+    print("Odpowiedź:")
+    print(response.text[:500])
 
-            data = stock.history(
-                period=period,
-                interval="1d",
-                auto_adjust=False
-            )
+    if response.status_code == 200 and "Date" in response.text:
+        data = pd.read_csv(StringIO(response.text))
 
-            print("Liczba rekordów:", len(data))
-            print("Kolumny:", list(data.columns))
+        print("\nLiczba rekordów:", len(data))
+        print("Kolumny:", list(data.columns))
+        print("\nPoczątek:")
+        print(data.head(3))
+        print("\nKoniec:")
+        print(data.tail(3))
+    else:
+        print("\nNie udało się pobrać poprawnego CSV.")
 
-            if not data.empty:
-                print("Pierwsze daty:")
-                print(data.head(3))
-                print("Ostatnie daty:")
-                print(data.tail(3))
-
-        print("\n--- DOWNLOAD ---")
-
-        data = yf.download(
-            ticker,
-            start="2021-01-01",
-            end="2026-12-29",
-            interval="1d",
-            auto_adjust=False,
-            progress=False
-        )
-
-        print("Liczba rekordów:", len(data))
-
-    except Exception as e:
-        print("ERROR:", repr(e))
+except Exception as error:
+    print("BŁĄD:", repr(error))
