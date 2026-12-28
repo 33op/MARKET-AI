@@ -2,36 +2,45 @@
 import yfinance as yf
 import pandas as pd
 
-TICKERS = ["WIG20.WA", "^WIG20", "^WIG"]
+print("YFINANCE VERSION:", yf.__version__)
 
-for ticker in TICKERS:
-    print(f"\n--- {ticker} ---")
+for ticker in ["WIG20.WA", "WIG.WA"]:
+    print(f"\n{'=' * 40}")
+    print("TEST:", ticker)
 
     try:
+        stock = yf.Ticker(ticker)
+
+        for period in ["5y", "max"]:
+            print(f"\n--- Ticker.history period={period} ---")
+
+            data = stock.history(
+                period=period,
+                interval="1d",
+                auto_adjust=False
+            )
+
+            print("Liczba rekordów:", len(data))
+            print("Kolumny:", list(data.columns))
+
+            if not data.empty:
+                print("Pierwsze daty:")
+                print(data.head(3))
+                print("Ostatnie daty:")
+                print(data.tail(3))
+
+        print("\n--- DOWNLOAD ---")
+
         data = yf.download(
             ticker,
-            period="5y",
+            start="2021-01-01",
+            end="2026-12-29",
             interval="1d",
             auto_adjust=False,
             progress=False
         )
 
-        if data.empty:
-            print("BRAK DANYCH")
-            continue
+        print("Liczba rekordów:", len(data))
 
-        close = data["Close"]
-
-        if isinstance(close, pd.DataFrame):
-            close = close.iloc[:, 0]
-
-        close = close.dropna()
-
-        print("Status: OK")
-        print("Liczba notowań:", len(close))
-        print("Pierwsza data:", close.index.min())
-        print("Ostatnia data:", close.index.max())
-        print("Ostatnia wartość:", float(close.iloc[-1]))
-
-    except Exception as error:
-        print("BŁĄD:", error)
+    except Exception as e:
+        print("ERROR:", repr(e))
