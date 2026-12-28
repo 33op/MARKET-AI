@@ -1,32 +1,47 @@
 
 import requests
-import pandas as pd
-from io import StringIO
+from datetime import datetime
 
-url = "https://stooq.com/q/d/l/?s=wig20&i=d"
+for ticker in ["WIG20.WA", "WIG.WA"]:
+    print(f"\n===== {ticker} =====")
 
-print("TEST STQOO: WIG20")
-print("URL:", url)
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
 
-try:
-    response = requests.get(url, timeout=30)
+    try:
+        response = requests.get(
+            url,
+            params={"range": "5y", "interval": "1d"},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=30
+        )
 
-    print("HTTP:", response.status_code)
-    print("Content-Type:", response.headers.get("Content-Type"))
-    print("Odpowiedź:")
-    print(response.text[:500])
+        print("HTTP:", response.status_code)
 
-    if response.status_code == 200 and "Date" in response.text:
-        data = pd.read_csv(StringIO(response.text))
+        if response.status_code != 200:
+            print(response.text[:500])
+            continue
 
-        print("\nLiczba rekordów:", len(data))
-        print("Kolumny:", list(data.columns))
-        print("\nPoczątek:")
-        print(data.head(3))
-        print("\nKoniec:")
-        print(data.tail(3))
-    else:
-        print("\nNie udało się pobrać poprawnego CSV.")
+        data = response.json()
+        result = data["chart"]["result"]
 
-except Exception as error:
-    print("BŁĄD:", repr(error))
+        if not result:
+            print("BRAK DANYCH:", data["chart"].get("error"))
+            continue
+
+        result = result[0]
+        timestamps = result.get("timestamp", [])
+
+        print("Liczba notowań:", len(timestamps))
+
+        if timestamps:
+            print(
+                "Pierwsza data:",
+                datetime.fromtimestamp(timestamps[0])
+            )
+            print(
+                "Ostatnia data:",
+                datetime.fromtimestamp(timestamps[-1])
+            )
+
+    except Exception as error:
+        print("BŁĄD:", repr(error))
