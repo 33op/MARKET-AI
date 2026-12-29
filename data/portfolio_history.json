@@ -580,6 +580,12 @@
                 "benchmark": 2.4,
                 "excess": 2.59,
                 "target_date": "2026-12-17"
+            },
+            "10_sessions": {
+                "portfolio": 7.29,
+                "benchmark": 5.8,
+                "excess": 1.48,
+                "target_date": "2026-12-28"
             }
         }
     },
@@ -616,6 +622,12 @@
                 "benchmark": 3.24,
                 "excess": 0.36,
                 "target_date": "2026-12-18"
+            },
+            "10_sessions": {
+                "portfolio": 4.64,
+                "benchmark": 8.22,
+                "excess": -3.58,
+                "target_date": "2026-12-29"
             }
         }
     },
@@ -754,6 +766,12 @@
                 "benchmark": 0.38,
                 "excess": 0.87,
                 "target_date": "2026-12-18"
+            },
+            "5_sessions": {
+                "portfolio": 5.12,
+                "benchmark": 3.33,
+                "excess": 1.8,
+                "target_date": "2026-12-28"
             }
         }
     },
@@ -784,6 +802,12 @@
                 "benchmark": 0.43,
                 "excess": 0.57,
                 "target_date": "2026-12-21"
+            },
+            "5_sessions": {
+                "portfolio": 4.34,
+                "benchmark": 4.82,
+                "excess": -0.48,
+                "target_date": "2026-12-29"
             }
         }
     },
@@ -866,6 +890,36 @@
                 "ticker": "DVL.WA",
                 "price": 8.85,
                 "shares": 677
+            }
+        ],
+        "forward_returns": {
+            "1_sessions": {
+                "portfolio": 1.85,
+                "benchmark": 1.14,
+                "excess": 0.71,
+                "target_date": "2026-12-28"
+            }
+        }
+    },
+    {
+        "date": "2026-12-29",
+        "capital": 20000.0,
+        "cash": 2213.5499999999993,
+        "positions": [
+            {
+                "ticker": "OND.WA",
+                "price": 8.65,
+                "shares": 693
+            },
+            {
+                "ticker": "PLW.WA",
+                "price": 256.0,
+                "shares": 23
+            },
+            {
+                "ticker": "RBW.WA",
+                "price": 131.2,
+                "shares": 45
             }
         ],
         "forward_returns": {}
