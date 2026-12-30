@@ -664,6 +664,12 @@
                 "benchmark": 2.58,
                 "excess": 1.12,
                 "target_date": "2026-12-21"
+            },
+            "10_sessions": {
+                "portfolio": 5.03,
+                "benchmark": 7.27,
+                "excess": -2.24,
+                "target_date": "2026-12-30"
             }
         }
     },
@@ -838,6 +844,12 @@
                 "benchmark": 0.28,
                 "excess": 1.46,
                 "target_date": "2026-12-22"
+            },
+            "5_sessions": {
+                "portfolio": 2.83,
+                "benchmark": 4.57,
+                "excess": -1.74,
+                "target_date": "2026-12-30"
             }
         }
     },
@@ -920,6 +932,36 @@
                 "ticker": "RBW.WA",
                 "price": 131.2,
                 "shares": 45
+            }
+        ],
+        "forward_returns": {
+            "1_sessions": {
+                "portfolio": 0.37,
+                "benchmark": 0.15,
+                "excess": 0.23,
+                "target_date": "2026-12-30"
+            }
+        }
+    },
+    {
+        "date": "2026-12-30",
+        "capital": 20000.0,
+        "cash": 2057.75,
+        "positions": [
+            {
+                "ticker": "ARH.WA",
+                "price": 56.8,
+                "shares": 105
+            },
+            {
+                "ticker": "MCI.WA",
+                "price": 28.8,
+                "shares": 208
+            },
+            {
+                "ticker": "APR.WA",
+                "price": 31.35,
+                "shares": 191
             }
         ],
         "forward_returns": {}
