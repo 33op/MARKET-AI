@@ -25,7 +25,7 @@ from portfolio import (
 # ============================================================
 
 PROJECT_NAME = "MARKET AI"
-VERSION = "17.3"
+VERSION = "17.4"
 
 VIRTUAL_CAPITAL = 20000.00
 RESERVE_AMOUNT = 2000.00
@@ -201,6 +201,38 @@ def format_daily_movers(results, limit=10):
 # FORMATOWANIE BACKTESTU v16.2
 # ============================================================
 
+def format_walk_forward(folds):
+    lines = [
+        "**WALK-FORWARD | 3 okna | stałe reguły**",
+        "Każde okno zaczyna się od 20 000 PLN i kończy zamknięciem pozycji. "
+        "Wyników nie sumujemy. Skład ustalany przed oknem na podstawie obecnej listy spółek.",
+    ]
+    for f in folds:
+        lines.append(
+            f"**{f['start'].date()} – {f['end'].date()}** | {f['sessions']} sesji | "
+            f"{f['eligible']} spółek | historia do {f['history_end'].date()}"
+        )
+        if f["missing"] or f["invalid"] or f["unavailable"]:
+            lines.append(
+                f"Uwaga! Brakujące notowania w oknie: {f['missing']}, "
+                f"odrzucone wiersze do końca okna: {f['invalid']}, "
+                f"instrumenty bez pełnych danych wejściowych: {f['unavailable']}."
+            )
+        if f["portfolio"] is None:
+            lines.append("Za mało spółek z co najmniej 100 wcześniejszymi sesjami.")
+            continue
+        value, ref = f["portfolio"], f["benchmark"]
+        comparison = ("EW_UNIVERSE: brak danych" if ref is None else
+                      f"EW_UNIVERSE {ref:+.2f}% | różnica {value-ref:+.2f} p.p.")
+        lines.append(f"Portfel netto {value:+.2f}% | {comparison} | {f['trades']} transakcji")
+        for score, stats in sorted(f["scores"].items()):
+            lines.append(
+                f"{score}/10 | n={stats['trades']} | zyskowne {stats['win_rate']:.1f}% | "
+                f"średnio netto {stats['average_net']:+.2f} PLN"
+            )
+    return lines
+
+
 def format_backtest_results(results):
     if not results:
         return "Brak wyników backtestu."
@@ -226,6 +258,9 @@ def format_backtest_results(results):
             f"Okres testowy: {test_start.date()} - "
             f"{test_end.date()}"
         )
+
+    if results.get("walk_forward"):
+        lines.extend(format_walk_forward(results["walk_forward"]))
 
     comparison = results.get("holding_comparison", {})
     selected_holding = results.get("holding_sessions", 3)
@@ -1122,7 +1157,14 @@ def split_text_chunks(text, max_chars=3800, max_chunks=9):
     chunks = []
     current = ""
 
-    for line in str(text).splitlines():
+    # Zachowaj porównanie, opis okresu i koszty w jednym fragmencie.
+    prefix, marker, tail = str(text).rpartition("**PORÓWNANIE Z ")
+    if marker and len(marker + tail) <= max_chars:
+        blocks = prefix.splitlines() + [marker + tail]
+    else:
+        blocks = str(text).splitlines()
+
+    for line in blocks:
         remaining = line
 
         while len(remaining) > max_chars:
@@ -1144,9 +1186,14 @@ def split_text_chunks(text, max_chars=3800, max_chunks=9):
         chunks.append(current)
 
     if len(chunks) > max_chunks:
+        last = chunks[-1]
         chunks = chunks[:max_chunks]
         suffix = "\n… [raport skrócony: przekroczono limit Discorda]"
-        chunks[-1] = chunks[-1][:max_chars - len(suffix)] + suffix
+        index = -1
+        if marker and max_chunks >= 2 and marker in last:
+            chunks[-1] = last
+            index = -2
+        chunks[index] = chunks[index][:max_chars - len(suffix)] + suffix
 
     return chunks
 
