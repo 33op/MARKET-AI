@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "17.2"
+VERSION = "17.3"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -25,7 +25,7 @@ SLIPPAGE_RATE = 0.001
 HOLDING_PERIODS = [3, 5, 7, 10, 15]
 DEFAULT_HOLDING_SESSIONS = 3
 
-BENCHMARK = "WIG20.WA"
+BENCHMARK = "EW_UNIVERSE"
 
 
 # ============================================================
@@ -1190,54 +1190,82 @@ def run_portfolio_simulation(
 
 
 # ============================================================
-# BENCHMARK WIG
+# BENCHMARK EW_UNIVERSE
 # ============================================================
 
-def benchmark_return(start_date, end_date):
+def benchmark_return(market, start_date, end_date):
+    """
+    Liczy benchmark równoważony z dziennych stóp zwrotu instrumentów
+    dostępnych w danych backtestu. Nie jest to oficjalny indeks WIG/WIG20.
+    """
     try:
-        start = pd.Timestamp(start_date).strftime("%Y-%m-%d")
+        close_by_ticker = {}
 
-        end = (
-            pd.Timestamp(end_date) + pd.Timedelta(days=2)
-        ).strftime("%Y-%m-%d")
+        for ticker, data in market.items():
+            if not isinstance(data, pd.DataFrame) or "Close" not in data.columns:
+                continue
 
-        data = yf.download(
-            BENCHMARK,
-            start=start,
-            end=end,
-            interval="1d",
-            auto_adjust=True,
-            progress=False,
-            threads=False
+            close = pd.to_numeric(data["Close"], errors="coerce")
+            close = close.replace(
+                [float("inf"), float("-inf")],
+                float("nan")
+            ).dropna()
+            close = close[close > 0]
+
+            if len(close) >= MIN_SESSIONS:
+                close_by_ticker[ticker] = close
+
+        if len(close_by_ticker) < 10:
+            print(
+                f"BACKTEST: za mało instrumentów do zbudowania "
+                f"{BENCHMARK} ({len(close_by_ticker)})."
+            )
+            return None
+
+        prices = pd.DataFrame(close_by_ticker).sort_index()
+        daily_returns = prices.pct_change(fill_method=None)
+        daily_returns = daily_returns.replace(
+            [float("inf"), float("-inf")],
+            float("nan")
         )
 
-        if data is None or data.empty:
+        mean_returns = daily_returns.mean(
+            axis=1,
+            skipna=True
+        ).fillna(0.0)
+
+        benchmark_index = (1.0 + mean_returns).cumprod() * 100.0
+
+        start = pd.Timestamp(start_date).normalize()
+        end = pd.Timestamp(end_date).normalize()
+
+        if start not in benchmark_index.index or end not in benchmark_index.index:
+            print(
+                f"BACKTEST: brak daty początkowej lub końcowej "
+                f"w benchmarku {BENCHMARK}."
+            )
             return None
 
-        if isinstance(data.columns, pd.MultiIndex):
-            data.columns = data.columns.get_level_values(0)
+        first = safe_float(benchmark_index.loc[start])
+        last = safe_float(benchmark_index.loc[end])
 
-        if "Close" not in data.columns:
+        if first <= 0 or last <= 0:
             return None
 
-        close = pd.to_numeric(
-            data["Close"],
-            errors="coerce"
-        ).dropna()
+        sessions = int(
+            ((benchmark_index.index > start) & (benchmark_index.index <= end)).sum()
+        )
 
-        if len(close) < 2:
-            return None
-
-        first = safe_float(close.iloc[0])
-        last = safe_float(close.iloc[-1])
-
-        if first <= 0:
-            return None
+        print(
+            f"BACKTEST: {BENCHMARK} | "
+            f"{len(close_by_ticker)} instrumentów | "
+            f"{sessions} sesji | indeks równoważony"
+        )
 
         return ((last / first) - 1) * 100
 
     except Exception as error:
-        print(f"BACKTEST: błąd benchmarku WIG: {error}")
+        print(f"BACKTEST: błąd benchmarku {BENCHMARK}: {error}")
         return None
 
 
@@ -1703,7 +1731,7 @@ def empty_backtest_report(instruments_count=0, calendar_sessions=0):
         "train": {},
         "out_of_sample": {},
         "benchmark": None,
-        "benchmark_name": "WIG",
+        "benchmark_name": BENCHMARK,
         "test_start": None,
         "test_end": None,
         "costs_included": True,
@@ -1918,6 +1946,7 @@ def run_backtest(instruments):
             ] = result
 
     benchmark = benchmark_return(
+        market,
         test_start,
         test_end
     )
@@ -1929,7 +1958,7 @@ def run_backtest(instruments):
         "train": selected["train"],
         "out_of_sample": selected["out_of_sample"],
         "benchmark": benchmark,
-        "benchmark_name": "WIG",
+        "benchmark_name": BENCHMARK,
         "test_start": test_start,
         "test_end": test_end,
         "costs_included": True,
@@ -2186,17 +2215,17 @@ def run_backtest(instruments):
         )
 
     # --------------------------------------------------------
-    # BENCHMARK WIG
+    # BENCHMARK EW_UNIVERSE
     # --------------------------------------------------------
 
     print("\n" + "=" * 65)
-    print("PORÓWNANIE Z WIG")
+    print(f"PORÓWNANIE Z {BENCHMARK}")
     print("=" * 65)
 
     if benchmark is None:
-        print("Brak danych benchmarku WIG.")
+        print(f"Brak danych benchmarku {BENCHMARK}.")
     else:
-        print(f"WIG: {benchmark:+.2f}%")
+        print(f"{BENCHMARK}: {benchmark:+.2f}%")
 
     print(
         f"MARKET AI ({DEFAULT_HOLDING_SESSIONS} sesje): "
