@@ -2,6 +2,9 @@
 name: MARKET AI
 
 on:
+  push:
+    branches: ['v17.4-walk-forward']
+    paths: ['.github/workflows/market-ai.yml']
   workflow_dispatch:
   schedule:
      - cron: "30 16 * * 1-5"
@@ -34,6 +37,7 @@ jobs:
         run: python -u main.py
 
       - name: Save analysis history
+        if: github.event_name != 'push'
         run: |
           git config user.name "MARKET AI"
           git config user.email "market-ai-bot@users.noreply.github.com"
