@@ -7,7 +7,7 @@ import pandas as pd
 import yfinance as yf
 
 
-VERSION = "17.3"
+VERSION = "17.4"
 
 INITIAL_CAPITAL = 20000.0
 MAX_POSITIONS = 3
@@ -1193,7 +1193,7 @@ def run_portfolio_simulation(
 # BENCHMARK EW_UNIVERSE
 # ============================================================
 
-def benchmark_return(market, start_date, end_date):
+def benchmark_return(market, start_date, end_date, *, fixed_sessions=None):
     """EW_UNIVERSE od otwarcia pierwszej sesji do zamknięcia ostatniej."""
     try:
         start = pd.Timestamp(start_date).normalize()
@@ -1217,7 +1217,7 @@ def benchmark_return(market, start_date, end_date):
             close = close.where((close > 0) & (close < float("inf")))
 
             # Próg historii dotyczy tylko notowań dostępnych do końca testu.
-            if close.count() < MIN_SESSIONS:
+            if fixed_sessions is None and close.count() < MIN_SESSIONS:
                 continue
             close_by_ticker[ticker] = close.loc[close.index >= start]
             if start in window.index and "Open" in window.columns:
@@ -1232,6 +1232,9 @@ def benchmark_return(market, start_date, end_date):
             )
             return None
 
+        # W walk-forward skład już ustalono przed pierwszym otwarciem.
+        if fixed_sessions is not None:
+            sessions = set(fixed_sessions)
         if start not in sessions or end not in sessions:
             print(f"BACKTEST: brak sesji granicznej {BENCHMARK} ({start.date()} - {end.date()}).")
             return None
@@ -1244,6 +1247,9 @@ def benchmark_return(market, start_date, end_date):
         daily_returns = (prices / bases - 1).replace(
             [float("inf"), float("-inf")], float("nan")
         )
+        if fixed_sessions is not None and (daily_returns.count(axis=1) < 10).any():
+            print("WALK-FORWARD: mniej niż 10 zwrotów w co najmniej jednej sesji.")
+            return None
         mean_returns = daily_returns.mean(axis=1, skipna=True)
         missing = mean_returns.index[mean_returns.isna()]
         if len(missing):
@@ -1742,6 +1748,69 @@ def empty_backtest_report(instruments_count=0, calendar_sessions=0):
     }
 
 
+def walk_forward(market, calendar, split, requested):
+    """Trzy rozłączne okna OOS, stałe parametry i rosnąca historia."""
+    history = list(calendar[:split])
+    oos = list(calendar[split:])
+    if not history or len(oos) < 3 * DEFAULT_HOLDING_SESSIONS:
+        return []
+
+    folds = []
+    for i in range(3):
+        dates = oos[len(oos) * i // 3:len(oos) * (i + 1) // 3]
+        start, end = dates[0], dates[-1]
+        print(f"WALK-FORWARD {i+1}/3 | {start.date()} - {end.date()}", flush=True)
+        eligible = {}
+        gaps = 0
+        invalid = 0
+        for ticker, data in market.items():
+            # Nie używamy wskaźników z pełnej próby ani późniejszych notowań.
+            prices = data.loc[data.index <= end, ["Open", "High", "Low", "Close", "Volume"]]
+            prices = prices.replace([math.inf, -math.inf], float("nan"))
+            valid = (
+                prices.notna().all(axis=1)
+                & (prices["Low"] > 0) & (prices["Volume"] >= 0)
+                & (prices["Low"] <= prices[["Open", "Close"]].min(axis=1))
+                & (prices["High"] >= prices[["Open", "Close"]].max(axis=1))
+            )
+            invalid += int((~valid).sum())
+            prices = prices.loc[valid]
+            past = prices.loc[(prices.index < start) &
+                              (prices.index >= start - pd.DateOffset(years=2))]
+            if len(past) < MIN_SESSIONS:
+                continue
+            gaps += len(dates) - int(prices.index.isin(dates).sum())
+            eligible[ticker] = calculate_indicators(prices)
+
+        fold = {
+            "start": start, "end": end, "history_end": history[-1],
+            "sessions": len(dates), "eligible": len(eligible),
+            "missing": gaps, "invalid": invalid,
+            "unavailable": requested - len(market),
+            "benchmark": None, "portfolio": None, "scores": {},
+        }
+        folds.append(fold)
+        history = history + dates
+        if len(eligible) < 10:
+            continue
+
+        result = run_portfolio_simulation(
+            eligible, history, start, end, DEFAULT_HOLDING_SESSIONS,
+            include_trade_details=True,
+        )
+        if abs(result["reconciliation_error"]) > 0.01 or any(
+            not start <= trade["entry_date"] <= trade["exit_date"] <= end
+            for trade in result["trade_details"]
+        ):
+            raise ValueError("Niespójne daty lub saldo w teście walk-forward")
+        fold.update(
+            portfolio=result["return"], trades=result["trades"],
+            scores=result["score_breakdown"],
+            benchmark=benchmark_return(eligible, start, end, fixed_sessions=dates),
+        )
+    return folds
+
+
 def run_backtest(instruments):
     print("\n" + "=" * 65)
     print(f"MARKET AI v{VERSION} | BACKTEST PORTFELOWY")
@@ -1952,6 +2021,7 @@ def run_backtest(instruments):
         "calendar_sessions": len(calendar),
         "train": selected["train"],
         "out_of_sample": selected["out_of_sample"],
+        "walk_forward": walk_forward(market, calendar, split_index, len(instruments)),
         "benchmark": benchmark,
         "benchmark_name": BENCHMARK,
         "test_start": test_start,
