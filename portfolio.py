@@ -9,7 +9,7 @@ import pandas as pd
 from instruments import INSTRUMENTS
 
 
-VERSION = "13.3"
+VERSION = "13.4"
 
 DATA_DIR = "data"
 DATA_FILE = os.path.join(DATA_DIR, "portfolio_history.json")
@@ -19,6 +19,7 @@ DATA_FILE = os.path.join(DATA_DIR, "portfolio_history.json")
 BENCHMARK = "EW_UNIVERSE"
 
 HISTORY_PERIOD = "2y"
+MIN_BENCHMARK_SESSIONS = 100
 HORIZONS = [1, 5, 10]
 
 
@@ -317,7 +318,7 @@ def build_equal_weight_benchmark(price_data):
     series_by_ticker = {
         ticker: series
         for ticker, series in price_data.items()
-        if ticker in INSTRUMENTS and len(series) >= 2
+        if ticker in INSTRUMENTS and len(series) >= MIN_BENCHMARK_SESSIONS
     }
 
     if len(series_by_ticker) < 10:
