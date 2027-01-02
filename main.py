@@ -25,7 +25,7 @@ from portfolio import (
 # ============================================================
 
 PROJECT_NAME = "MARKET AI"
-VERSION = "17.2"
+VERSION = "17.3"
 
 VIRTUAL_CAPITAL = 20000.00
 RESERVE_AMOUNT = 2000.00
@@ -627,15 +627,17 @@ def format_backtest_results(results):
         ])
 
     benchmark = results.get("benchmark")
+    benchmark_name = str(results.get("benchmark_name") or "EW_UNIVERSE")
 
     lines.extend([
         "",
-        "**PORÓWNANIE Z WIG**",
+        f"**PORÓWNANIE Z {benchmark_name}**",
         (
-            f"WIG: {benchmark:+.2f}%"
+            f"{benchmark_name}: {benchmark:+.2f}%"
             if benchmark is not None
-            else "WIG: brak danych"
-        )
+            else f"{benchmark_name}: brak danych"
+        ),
+        "Benchmark to indeks równoważony z dostępnych instrumentów, a nie oficjalny WIG/WIG20."
     ])
 
     lines.extend([
@@ -1255,7 +1257,7 @@ def send_discord_report(
             "inline": False
         },
         {
-            "name": "PORTFEL VS WIG",
+            "name": "PORTFEL VS EW_UNIVERSE",
             "value": (
                 str(portfolio_status)
                 + "\n\n"
@@ -1639,7 +1641,7 @@ def start():
         performance_statistics = {}
 
     # --------------------------------------------------------
-    # HISTORIA PORTFELA I WIG
+    # HISTORIA PORTFELA I EW_UNIVERSE
     # --------------------------------------------------------
 
     print(
@@ -1667,7 +1669,7 @@ def start():
             "Nie udało się zaktualizować historii portfela."
         )
 
-    print("\nSTATYSTYKI PORTFELA VS WIG")
+    print("\nSTATYSTYKI PORTFELA VS EW_UNIVERSE")
 
     print(portfolio_status)
 
