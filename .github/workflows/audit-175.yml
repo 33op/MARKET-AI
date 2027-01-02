@@ -1,0 +1,29 @@
+name: MARKET AI v17.5 historical audit
+on:
+  push:
+    branches: [v17.5-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Historical data audit
+        run: python -u historical_audit.py --output audit-v17.5.json
+      - name: Retain audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-ai-audit-v17.5
+          path: audit-v17.5.json
+          if-no-files-found: warn
