@@ -637,7 +637,8 @@ def format_backtest_results(results):
             if benchmark is not None
             else f"{benchmark_name}: brak danych"
         ),
-        "Benchmark to indeks równoważony z dostępnych instrumentów, a nie oficjalny WIG/WIG20."
+        "Własny indeks równoważony. Nie jest oficjalnym indeksem GPW. "
+        "Okres od otwarcia pierwszej sesji do zamknięcia ostatniej."
     ])
 
     lines.extend([

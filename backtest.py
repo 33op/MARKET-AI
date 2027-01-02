@@ -1194,30 +1194,36 @@ def run_portfolio_simulation(
 # ============================================================
 
 def benchmark_return(market, start_date, end_date):
-    """
-    Liczy benchmark równoważony z dziennych stóp zwrotu instrumentów
-    dostępnych w danych backtestu. Nie jest to oficjalny indeks WIG/WIG20.
-    """
+    """EW_UNIVERSE od otwarcia pierwszej sesji do zamknięcia ostatniej."""
     try:
+        start = pd.Timestamp(start_date).normalize()
+        end = pd.Timestamp(end_date).normalize()
+        lookback_start = end - pd.DateOffset(years=2)
+        if not lookback_start <= start <= end:
+            print(f"BACKTEST: nieprawidłowy zakres dat {BENCHMARK}.")
+            return None
+
         close_by_ticker = {}
-        benchmark_end = pd.Timestamp(end_date).normalize()
-        lookback_start = benchmark_end - pd.DateOffset(years=2)
+        first_opens = {}
+        sessions = set()
 
         for ticker, data in market.items():
             if not isinstance(data, pd.DataFrame) or "Close" not in data.columns:
                 continue
 
-            close = pd.to_numeric(data["Close"], errors="coerce")
-            close = close.replace(
-                [float("inf"), float("-inf")],
-                float("nan")
-            ).dropna()
-            close = close[close > 0]
-            close = close.loc[close.index >= lookback_start]
+            window = data.loc[(data.index >= lookback_start) & (data.index <= end)]
+            sessions.update(window.index[window.index >= start])
+            close = pd.to_numeric(window["Close"], errors="coerce")
+            close = close.where((close > 0) & (close < float("inf")))
 
-            # Taki sam próg jak w portfolio.py dla historii 2-letniej.
-            if len(close) >= 100:
-                close_by_ticker[ticker] = close
+            # Próg historii dotyczy tylko notowań dostępnych do końca testu.
+            if close.count() < MIN_SESSIONS:
+                continue
+            close_by_ticker[ticker] = close.loc[close.index >= start]
+            if start in window.index and "Open" in window.columns:
+                opening = safe_float(window.at[start, "Open"])
+                if opening > 0:
+                    first_opens[ticker] = opening
 
         if len(close_by_ticker) < 10:
             print(
@@ -1226,66 +1232,32 @@ def benchmark_return(market, start_date, end_date):
             )
             return None
 
-        prices = pd.DataFrame(close_by_ticker).sort_index()
-        daily_returns = prices.pct_change(fill_method=None)
-        daily_returns = daily_returns.replace(
-            [float("inf"), float("-inf")],
-            float("nan")
+        if start not in sessions or end not in sessions:
+            print(f"BACKTEST: brak sesji granicznej {BENCHMARK} ({start.date()} - {end.date()}).")
+            return None
+
+        # Pierwszego dnia portfel może wejść na otwarciu. Później liczymy
+        # od poprzedniego zamknięcia, uwzględniając również ruch nocny.
+        prices = pd.DataFrame(close_by_ticker).reindex(sorted(sessions))
+        bases = prices.shift(1)
+        bases.loc[start] = pd.Series(first_opens, dtype=float).reindex(prices.columns)
+        daily_returns = (prices / bases - 1).replace(
+            [float("inf"), float("-inf")], float("nan")
         )
-
-        mean_returns = daily_returns.mean(
-            axis=1,
-            skipna=True
-        ).fillna(0.0)
-
-        benchmark_index = (1.0 + mean_returns).cumprod() * 100.0
-
-        start = pd.Timestamp(start_date).normalize()
-        end = pd.Timestamp(end_date).normalize()
-
-        available_start_dates = benchmark_index.index[
-            benchmark_index.index <= start
-        ]
-        available_end_dates = benchmark_index.index[
-            benchmark_index.index <= end
-        ]
-
-        if available_start_dates.empty or available_end_dates.empty:
-            print(
-                f"BACKTEST: benchmark {BENCHMARK} nie obejmuje "
-                f"wymaganego okresu {start.date()} - {end.date()}."
-            )
+        mean_returns = daily_returns.mean(axis=1, skipna=True)
+        missing = mean_returns.index[mean_returns.isna()]
+        if len(missing):
+            print(f"BACKTEST: brak stóp zwrotu {BENCHMARK} w dniu {missing[0].date()}.")
             return None
-
-        effective_start = available_start_dates[-1]
-        effective_end = available_end_dates[-1]
-
-        if effective_end <= effective_start:
-            print(f"BACKTEST: za krótki zakres danych {BENCHMARK}.")
-            return None
-
-        first = safe_float(benchmark_index.loc[effective_start])
-        last = safe_float(benchmark_index.loc[effective_end])
-
-        if first <= 0 or last <= 0:
-            return None
-
-        sessions = int(
-            (
-                (benchmark_index.index > effective_start)
-                & (benchmark_index.index <= effective_end)
-            ).sum()
-        )
 
         print(
             f"BACKTEST: {BENCHMARK} | "
             f"{len(close_by_ticker)} instrumentów | "
-            f"{sessions} sesji | "
-            f"{effective_start.date()} - {effective_end.date()} | "
+            f"{len(mean_returns)} sesji | "
+            f"{start.date()} (otwarcie) - {end.date()} (zamknięcie) | "
             f"indeks równoważony"
         )
-
-        return ((last / first) - 1) * 100
+        return float(((1.0 + mean_returns).prod() - 1.0) * 100)
 
     except Exception as error:
         print(f"BACKTEST: błąd benchmarku {BENCHMARK}: {error}")

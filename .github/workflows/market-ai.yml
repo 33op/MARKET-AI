@@ -25,10 +25,13 @@ jobs:
       - name: Install libraries
         run: pip install -r requirements.txt
 
+      - name: Test EW_UNIVERSE
+        run: python -m unittest discover -s tests -v
+
       - name: Run MARKET AI
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: python main.py
+        run: python -u main.py
 
       - name: Save analysis history
         run: |
