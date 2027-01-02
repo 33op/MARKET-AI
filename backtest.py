@@ -1243,27 +1243,46 @@ def benchmark_return(market, start_date, end_date):
         start = pd.Timestamp(start_date).normalize()
         end = pd.Timestamp(end_date).normalize()
 
-        if start not in benchmark_index.index or end not in benchmark_index.index:
+        available_start_dates = benchmark_index.index[
+            benchmark_index.index <= start
+        ]
+        available_end_dates = benchmark_index.index[
+            benchmark_index.index <= end
+        ]
+
+        if available_start_dates.empty or available_end_dates.empty:
             print(
-                f"BACKTEST: brak daty początkowej lub końcowej "
-                f"w benchmarku {BENCHMARK}."
+                f"BACKTEST: benchmark {BENCHMARK} nie obejmuje "
+                f"wymaganego okresu {start.date()} - {end.date()}."
             )
             return None
 
-        first = safe_float(benchmark_index.loc[start])
-        last = safe_float(benchmark_index.loc[end])
+        effective_start = available_start_dates[-1]
+        effective_end = available_end_dates[-1]
+
+        if effective_end <= effective_start:
+            print(f"BACKTEST: za krótki zakres danych {BENCHMARK}.")
+            return None
+
+        first = safe_float(benchmark_index.loc[effective_start])
+        last = safe_float(benchmark_index.loc[effective_end])
 
         if first <= 0 or last <= 0:
             return None
 
         sessions = int(
-            ((benchmark_index.index > start) & (benchmark_index.index <= end)).sum()
+            (
+                (benchmark_index.index > effective_start)
+                & (benchmark_index.index <= effective_end)
+            ).sum()
         )
 
         print(
             f"BACKTEST: {BENCHMARK} | "
             f"{len(close_by_ticker)} instrumentów | "
-            f"{sessions} sesji | indeks równoważony"
+            f"{sessions} sesji | "
+            f"{effective_start.date()} - {effective_end.date()} | "
+            f"indeks równoważony"
         )
 
         return ((last / first) - 1) * 100
