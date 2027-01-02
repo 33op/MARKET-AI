@@ -1200,6 +1200,8 @@ def benchmark_return(market, start_date, end_date):
     """
     try:
         close_by_ticker = {}
+        benchmark_end = pd.Timestamp(end_date).normalize()
+        lookback_start = benchmark_end - pd.DateOffset(years=2)
 
         for ticker, data in market.items():
             if not isinstance(data, pd.DataFrame) or "Close" not in data.columns:
@@ -1211,8 +1213,10 @@ def benchmark_return(market, start_date, end_date):
                 float("nan")
             ).dropna()
             close = close[close > 0]
+            close = close.loc[close.index >= lookback_start]
 
-            if len(close) >= MIN_SESSIONS:
+            # Taki sam próg jak w portfolio.py dla historii 2-letniej.
+            if len(close) >= 100:
                 close_by_ticker[ticker] = close
 
         if len(close_by_ticker) < 10:
